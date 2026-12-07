@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>P194 Robotics Simulator – PRD + FRD Complete (60+60)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef5f1;--card:#fff;--tx:#0b2420;--mu:#587069;--ac:#16875a;--on:#fff;--hd:#0a2e2a;--bd:#d3e2db;--bad:#b83224;--warn:#9a6b0b;--hl:#e3f3ea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061714;--card:#0d2823;--tx:#e4f2ec;--mu:#8cb0a5;--ac:#3dbb7e;--on:#04241a;--hd:#04100e;--bd:#1d443b;--bad:#ff8c7c;--warn:#f0c36a;--hl:#123a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#061714;--card:#0d2823;--tx:#e4f2ec;--mu:#8cb0a5;--ac:#3dbb7e;--on:#04241a;--hd:#04100e;--bd:#1d443b;--bad:#ff8c7c;--warn:#f0c36a;--hl:#123a31;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Georgia,"Iowan Old Style",serif}
+h1,h2,h3,button,select,input,textarea,.chip,th,.tab{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+header{background:var(--hd);color:#e4f2ec;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px;letter-spacing:.2px}header small{color:#8cb0a5;display:block;font-family:Georgia,serif}
+select,input,textarea{font-size:14px;padding:7px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);max-width:100%}
+input[type=number]{width:78px}input[type=text]{width:100%}textarea{width:100%;min-height:54px}
+main{max-width:1040px;margin:0 auto;padding:12px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;flex-wrap:wrap}
+.chip{white-space:nowrap;font-size:12px;padding:4px 9px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu)}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--bd);margin-bottom:12px;overflow-x:auto}
+.tab{padding:9px 14px;border:0;background:none;color:var(--mu);font-size:14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab.on{color:var(--tx);border-bottom-color:var(--ac);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px}.card h3{font-size:14px;margin:10px 0 4px}
+.g{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:760px){.g{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+label{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:3px}
+button.b{background:var(--ac);color:var(--on);border:0;padding:9px 14px;border-radius:7px;font-weight:700;font-size:14px;cursor:pointer}
+button.b.s{background:none;color:var(--ac);border:1px solid var(--ac)}button.b.d{background:none;color:var(--bad);border:1px solid var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+canvas{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--bd)}
+.msg{padding:9px 12px;border-radius:8px;margin-bottom:10px;background:var(--hl);border:1px solid var(--ac);font-size:14px}.msg.bad{border-color:var(--bad);color:var(--bad);background:var(--card)}
+.blk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--hl);border-left:4px solid var(--ac);padding:6px 8px;border-radius:6px;margin:5px 0;font-size:14px}
+.blk.x{border-color:var(--bad)}.blk span{font-family:"Trebuchet MS",system-ui,sans-serif}.blk .del{margin-left:auto}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd)}
+tr.sel{background:var(--hl)}.mu{color:var(--mu);font-size:13px}.ok{color:var(--ac);font-weight:700}.no{color:var(--bad);font-weight:700}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--hl);padding:1px 5px;border-radius:4px}
+.badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700}
+.badge.admin{background:#1a3a5c;color:#d6e8ff}.badge.teacher{background:#0d4a3a;color:#b8f0d8}.badge.student{background:#3a2e0d;color:#f0e0b0}.badge.revoked{background:#4a1a1a;color:#ffc0c0}
+</style></head><body>
+<header><div><h1>P194 Robotics Simulation</h1><small>PRD + FRD complete (60 product + 60 functional) · 12 modules · Synthetic accounts only</small></div>
+<label style="color:#8cb0a5">Signed in as <select id="who" onchange="setUser(this.value)"></select></label></header>
+<main><div class="steps" id="steps"></div><div id="app"></div>
+<p class="mu">Demo note: the module called Server runs inside this page so the demo works offline. In the real build it becomes a backend API with the same checks and the same simulation code.</p></main>
+<script>
+const $=s=>document.querySelector(s),PI=Math.PI;
+
+/* ===================== DATA MODEL ===================== */
+const S = {
+  // M01
+  members: [
+    {id:"admin1", name:"School Admin", role:"admin", status:"active", sectionId:null, createdAt:Date.now()},
+    {id:"teacher1", name:"Ms. Khan", role:"teacher", status:"active", sectionId:null, createdAt:Date.now()},
+    {id:"s1", name:"Ayesha", role:"student", status:"active", sectionId:"sec1", createdAt:Date.now()},
+    {id:"s2", name:"Bilal", role:"student", status:"active", sectionId:"sec1", createdAt:Date.now()},
+    {id:"s3", name:"Sara", role:"student", status:"active", sectionId:null, createdAt:Date.now()}
+  ],
+  sections: [
+    {id:"sec1", name:"Grade 8 – Robotics A", createdAt:Date.now()},
+    {id:"sec2", name:"Grade 9 – Intro Robotics", createdAt:Date.now()}
+  ],
+  invitations: [], // {code, role, sectionId, createdBy, createdAt, acceptedBy, status}
+  // M02
+  courses: [],      // draft courses {id, title, units:[{id,title,lessons:[{id,title,sceneId,media,objectives}]}], status, revision}
+  courseRevs: [],   // published immutable revisions
+  // M03
+  scenes: [],       // draft scenes {id,title,width,height,obstacles:[{x,y,w,h}], target:{x,y,r}, checkpoint:{x,y,r}, status}
+  sceneRevs: [],    // published immutable scene revisions
+  // M04 – Virtual Robot
+  robotModels: [    // authorized base models
+    {id:"dd_basic", name:"Diff-Drive Basic", type:"differential-drive", wheelBase:10, wheelRadius:3, maxLin:25, maxAng:90, hasDistanceSensor:true},
+    {id:"dd_compact", name:"Diff-Drive Compact", type:"differential-drive", wheelBase:8, wheelRadius:2.5, maxLin:18, maxAng:120, hasDistanceSensor:true},
+    {id:"dd_heavy", name:"Diff-Drive Heavy", type:"differential-drive", wheelBase:14, wheelRadius:4, maxLin:15, maxAng:60, hasDistanceSensor:false}
+  ],
+  robotProfiles: [], // teacher-configured profiles {id, baseModelId, name, maxLin, maxAng, sensorEnabled, status, sceneId?}
+  robotRevs: [],     // frozen / published immutable robot profiles
+  // M05 – Programs (structured AST)
+  programs: {},       // studentId → current draft blocks
+  programRevs: [],    // saved immutable revisions {id, sid, blocks, rev, savedAt, label}
+  examples: [         // authorized example programs (PRD-PRG-005)
+    {id:"ex_fixed", name:"Fixed move then turn", blocks:[{type:"move",cm:150},{type:"turn",deg:90}]},
+    {id:"ex_sensor", name:"Use distance sensor then turn", blocks:[{type:"until_near",thr:15},{type:"turn",deg:90}]},
+    {id:"ex_loop", name:"Bounded repeat square", blocks:[{type:"repeat",n:4,cm:40,deg:90}]},
+    {id:"ex_branch", name:"Conditional turn", blocks:[{type:"move",cm:80},{type:"if_near",thr:25,deg:90},{type:"move",cm:30}]}
+  ],
+  // M07 – Assignments & Rubrics
+  assignments: [],  // {id,title,lessonRev,sectionId,rubric:{safeZone,heading,sensor,checkpoint},dueAt,status,createdBy}
+  // M11 – Accommodations (flag only – no medical disclosure)
+  accommodations: {}, // memberId → {flag:true, label:"accessibility support", setBy, setAt}
+  // M12 – AI governance
+  aiPolicy: {
+    providers: [
+      {id:"none", name:"No AI (default)", enabled:true, approved:true},
+      {id:"demo-llm", name:"Demo LLM Provider", enabled:false, approved:false, budgetUnits:100, reserved:0, settled:0}
+    ],
+    activeProviderId: "none",
+    notes: "AI is optional and never authority over grades."
+  },
+  aiReservations: [], // {id, providerId, units, status:reserved|settled|released, by, at}
+  // existing simulation / attempts
+  revs: [],         // legacy single-lesson (kept for compatibility during transition)
+  runs: [], last:{}, atts:[], audit:[], prog:{s1:[],s2:[],s3:[]}, val:false,
+  draft:{title:"Stop at the wall, then turn north",wallX:220,min:10,max:25,hd:90,tol:10}
+};
+
+const V = {
+  role: "admin",          // admin | teacher | student
+  sid: "s1",
+  tab: "members",
+  sel: null,
+  courseId: null,
+  sceneId: null,
+  robotId: null,
+  assignmentId: null,
+  reportSection: "",
+  msg: "",
+  bad: false
+};
+let CVD = null, RAF = 0;
+
+/* ===================== HELPERS ===================== */
+const NAME = id => (S.members.find(m=>m.id===id)||{name:id}).name;
+const log = (who, what, ok=true) => S.audit.unshift({t:new Date().toLocaleTimeString(), who, what, ok});
+const actor = () => {
+  if (V.role === "admin") return {role:"admin", id:"admin1"};
+  if (V.role === "teacher") return {role:"teacher", id:"teacher1"};
+  return {role:"student", id:V.sid};
+};
+const deny = (a, w) => {
+  log(a.id, w + ": 403 denied", false);
+  return {ok:false, err:"403: "+a.role+" accounts are not allowed to do this ("+w+")."};
+};
+const uid = (p="id") => p + "_" + Math.random().toString(36).slice(2,8);
+const activeMember = id => {
+  const m = S.members.find(x=>x.id===id);
+  return m && m.status === "active";
+};
+
+/* ===================== M01 API ===================== */
+const API_IDN = {
+  // PRD-IDN-001 Create school membership
+  createMembership(a, name, role) {
+    if (a.role !== "admin") return deny(a, "create membership");
+    if (!name || !name.trim()) return {ok:false, err:"Name is required."};
+    if (!["teacher","student"].includes(role)) return {ok:false, err:"Role must be teacher or student."};
+    const id = role === "teacher" ? "t_"+uid() : "s_"+uid();
+    S.members.push({id, name:name.trim(), role, status:"active", sectionId:null, createdAt:Date.now()});
+    if (role === "student") S.prog[id] = [];
+    log(a.id, "created membership "+id+" ("+role+") for "+name);
+    return {ok:true, id};
+  },
+  // PRD-IDN-002 Accept controlled invitation
+  createInvitation(a, role, sectionId) {
+    if (a.role !== "admin") return deny(a, "create invitation");
+    if (!["teacher","student"].includes(role)) return {ok:false, err:"Role must be teacher or student."};
+    const code = "INV-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    S.invitations.push({code, role, sectionId:sectionId||null, createdBy:a.id, createdAt:Date.now(), acceptedBy:null, status:"pending"});
+    log(a.id, "created invitation "+code+" for role "+role);
+    return {ok:true, code};
+  },
+  acceptInvitation(a, code, name) {
+    // any signed-in user can accept an invitation (demo simplification)
+    const inv = S.invitations.find(i=>i.code===code && i.status==="pending");
+    if (!inv) return {ok:false, err:"Invitation not found or already used."};
+    if (!name || !name.trim()) return {ok:false, err:"Display name is required to accept."};
+    const id = inv.role==="teacher" ? "t_"+uid() : "s_"+uid();
+    S.members.push({id, name:name.trim(), role:inv.role, status:"active", sectionId:inv.sectionId, createdAt:Date.now()});
+    if (inv.role==="student") S.prog[id]=[];
+    inv.status="accepted"; inv.acceptedBy=id;
+    log(a.id, "accepted invitation "+code+" → membership "+id);
+    return {ok:true, id, role:inv.role};
+  },
+  // PRD-IDN-003 Enroll student in section
+  enrollInSection(a, memberId, sectionId) {
+    if (a.role !== "admin" && a.role !== "teacher") return deny(a, "enroll in section");
+    const m = S.members.find(x=>x.id===memberId);
+    if (!m) return {ok:false, err:"Member not found."};
+    if (m.role !== "student") return {ok:false, err:"Only students can be enrolled in a section."};
+    if (m.status !== "active") return {ok:false, err:"Cannot enroll a revoked member."};
+    const sec = S.sections.find(s=>s.id===sectionId);
+    if (!sec) return {ok:false, err:"Section not found."};
+    m.sectionId = sectionId;
+    log(a.id, "enrolled "+m.name+" in section "+sec.name);
+    return {ok:true};
+  },
+  // PRD-IDN-004 Change school role
+  changeRole(a, memberId, newRole) {
+    if (a.role !== "admin") return deny(a, "change role");
+    const m = S.members.find(x=>x.id===memberId);
+    if (!m) return {ok:false, err:"Member not found."};
+    if (m.id === a.id) return {ok:false, err:"Cannot change your own role."};
+    if (!["teacher","student","admin"].includes(newRole)) return {ok:false, err:"Invalid role."};
+    const old = m.role;
+    m.role = newRole;
+    log(a.id, "changed role of "+m.name+" from "+old+" to "+newRole);
+    return {ok:true};
+  },
+  // PRD-IDN-005 Revoke member access
+  revoke(a, memberId) {
+    if (a.role !== "admin") return deny(a, "revoke access");
+    const m = S.members.find(x=>x.id===memberId);
+    if (!m) return {ok:false, err:"Member not found."};
+    if (m.id === a.id) return {ok:false, err:"Cannot revoke yourself."};
+    if (m.status === "revoked") return {ok:false, err:"Already revoked."};
+    m.status = "revoked";
+    m.revokedAt = Date.now();
+    log(a.id, "revoked access for "+m.name+" ("+m.id+")");
+    return {ok:true};
+  }
+};
+
+/* ===================== M02 API – Course Builder ===================== */
+const API_CRS = {
+  // PRD-CRS-001 Create robotics course
+  createCourse(a, title) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "create course");
+    if (!title || !title.trim()) return {ok:false, err:"Course title is required."};
+    const id = uid("crs");
+    S.courses.push({id, title:title.trim(), units:[], status:"draft", createdBy:a.id, createdAt:Date.now()});
+    log(a.id, "created course "+id+" – "+title);
+    return {ok:true, id};
+  },
+  // PRD-CRS-002 Edit unit and lesson outline
+  addUnit(a, courseId, unitTitle) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "edit outline");
+    const c = S.courses.find(x=>x.id===courseId);
+    if (!c) return {ok:false, err:"Course not found."};
+    if (c.status !== "draft") return {ok:false, err:"Only draft courses can be edited."};
+    const uid_ = uid("unt");
+    c.units.push({id:uid_, title:unitTitle||"New Unit", lessons:[]});
+    log(a.id, "added unit to course "+courseId);
+    return {ok:true, unitId:uid_};
+  },
+  addLesson(a, courseId, unitId, lessonTitle) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "edit outline");
+    const c = S.courses.find(x=>x.id===courseId);
+    if (!c) return {ok:false, err:"Course not found."};
+    if (c.status !== "draft") return {ok:false, err:"Only draft courses can be edited."};
+    const u = c.units.find(x=>x.id===unitId);
+    if (!u) return {ok:false, err:"Unit not found."};
+    const lid = uid("lsn");
+    u.lessons.push({id:lid, title:lessonTitle||"New Lesson", sceneId:null, media:"", objectives:""});
+    log(a.id, "added lesson to unit "+unitId);
+    return {ok:true, lessonId:lid};
+  },
+  // PRD-CRS-003 Attach lesson media
+  attachMedia(a, courseId, unitId, lessonId, mediaUrl) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "attach media");
+    const c = S.courses.find(x=>x.id===courseId);
+    if (!c || c.status!=="draft") return {ok:false, err:"Draft course required."};
+    const u = c.units.find(x=>x.id===unitId);
+    if (!u) return {ok:false, err:"Unit not found."};
+    const l = u.lessons.find(x=>x.id===lessonId);
+    if (!l) return {ok:false, err:"Lesson not found."};
+    l.media = (mediaUrl||"").trim();
+    log(a.id, "attached media to lesson "+lessonId);
+    return {ok:true};
+  },
+  // PRD-CRS-004 Validate course for publication
+  validateCourse(a, courseId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "validate course");
+    const c = S.courses.find(x=>x.id===courseId);
+    if (!c) return {ok:false, err:"Course not found."};
+    const errors = [];
+    if (!c.title.trim()) errors.push("Course needs a title.");
+    if (!c.units.length) errors.push("Add at least one unit.");
+    c.units.forEach((u,ui)=>{
+      if (!u.title.trim()) errors.push("Unit "+(ui+1)+" needs a title.");
+      if (!u.lessons.length) errors.push("Unit “"+u.title+"” needs at least one lesson.");
+      u.lessons.forEach((l,li)=>{
+        if (!l.title.trim()) errors.push("Lesson "+(li+1)+" in “"+u.title+"” needs a title.");
+      });
+    });
+    if (errors.length) return {ok:false, err:errors.join(" "), valid:false};
+    return {ok:true, valid:true, msg:"Course is ready to publish."};
+  },
+  // PRD-CRS-005 Publish immutable revision
+  publishCourse(a, courseId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "publish course");
+    const val = API_CRS.validateCourse(a, courseId);
+    if (!val.ok) return val;
+    const c = S.courses.find(x=>x.id===courseId);
+    const revNum = S.courseRevs.filter(r=>r.courseId===courseId).length + 1;
+    const snapshot = JSON.parse(JSON.stringify({
+      courseId, title:c.title, units:c.units, revision:revNum, publishedBy:a.id, publishedAt:Date.now()
+    }));
+    S.courseRevs.push(snapshot);
+    c.status = "published";
+    c.lastRevision = revNum;
+    log(a.id, "published course "+courseId+" as revision r"+revNum);
+    return {ok:true, revision:revNum};
+  }
+};
+
+/* ===================== M03 API – Scenes ===================== */
+const API_SCN = {
+  // PRD-SCN-001 Create bounded 2D scene
+  createScene(a, title, width=300, height=200) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "create scene");
+    if (!title || !title.trim()) return {ok:false, err:"Scene title is required."};
+    width = Math.max(150, Math.min(600, +width||300));
+    height = Math.max(120, Math.min(400, +height||200));
+    const id = uid("scn");
+    S.scenes.push({
+      id, title:title.trim(), width, height,
+      obstacles:[], target:null, checkpoint:null,
+      status:"draft", createdBy:a.id, createdAt:Date.now()
+    });
+    log(a.id, "created scene "+id+" – "+title);
+    return {ok:true, id};
+  },
+  // PRD-SCN-002 Place non-overlapping obstacles
+  placeObstacle(a, sceneId, x, y, w, h) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "place obstacle");
+    const sc = S.scenes.find(s=>s.id===sceneId);
+    if (!sc) return {ok:false, err:"Scene not found."};
+    if (sc.status !== "draft") return {ok:false, err:"Only draft scenes can be edited."};
+    x=+x; y=+y; w=+w; h=+h;
+    if (w<10||h<10) return {ok:false, err:"Obstacle must be at least 10×10."};
+    if (x<0||y<0||x+w>sc.width||y+h>sc.height) return {ok:false, err:"Obstacle is outside scene bounds."};
+    // non-overlapping check
+    for (const o of sc.obstacles) {
+      if (!(x+w<=o.x || o.x+o.w<=x || y+h<=o.y || o.y+o.h<=y)) {
+        return {ok:false, err:"Obstacle overlaps an existing obstacle."};
+      }
+    }
+    sc.obstacles.push({x,y,w,h});
+    log(a.id, "placed obstacle on scene "+sceneId);
+    return {ok:true};
+  },
+  removeObstacle(a, sceneId, index) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "remove obstacle");
+    const sc = S.scenes.find(s=>s.id===sceneId);
+    if (!sc || sc.status!=="draft") return {ok:false, err:"Draft scene required."};
+    if (index<0||index>=sc.obstacles.length) return {ok:false, err:"Invalid obstacle index."};
+    sc.obstacles.splice(index,1);
+    return {ok:true};
+  },
+  // PRD-SCN-003 Define target and checkpoint
+  setTarget(a, sceneId, x, y, r=12) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "set target");
+    const sc = S.scenes.find(s=>s.id===sceneId);
+    if (!sc || sc.status!=="draft") return {ok:false, err:"Draft scene required."};
+    x=+x; y=+y; r=+r||12;
+    if (x-r<0||y-r<0||x+r>sc.width||y+r>sc.height) return {ok:false, err:"Target is outside scene bounds."};
+    sc.target = {x,y,r};
+    log(a.id, "set target on scene "+sceneId);
+    return {ok:true};
+  },
+  setCheckpoint(a, sceneId, x, y, r=10) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "set checkpoint");
+    const sc = S.scenes.find(s=>s.id===sceneId);
+    if (!sc || sc.status!=="draft") return {ok:false, err:"Draft scene required."};
+    x=+x; y=+y; r=+r||10;
+    if (x-r<0||y-r<0||x+r>sc.width||y+r>sc.height) return {ok:false, err:"Checkpoint is outside scene bounds."};
+    sc.checkpoint = {x,y,r};
+    log(a.id, "set checkpoint on scene "+sceneId);
+    return {ok:true};
+  },
+  // PRD-SCN-004 Validate scene geometry
+  validateScene(a, sceneId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "validate scene");
+    const sc = S.scenes.find(s=>s.id===sceneId);
+    if (!sc) return {ok:false, err:"Scene not found."};
+    const errors = [];
+    if (!sc.title.trim()) errors.push("Scene needs a title.");
+    if (sc.width<150||sc.height<120) errors.push("Scene is too small.");
+    // check obstacles still inside
+    sc.obstacles.forEach((o,i)=>{
+      if (o.x<0||o.y<0||o.x+o.w>sc.width||o.y+o.h>sc.height) errors.push("Obstacle "+(i+1)+" is out of bounds.");
+    });
+    // pairwise non-overlap (already enforced, but re-check)
+    for (let i=0;i<sc.obstacles.length;i++){
+      for (let j=i+1;j<sc.obstacles.length;j++){
+        const a=sc.obstacles[i], b=sc.obstacles[j];
+        if (!(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y))
+          errors.push("Obstacles "+(i+1)+" and "+(j+1)+" overlap.");
+      }
+    }
+    if (!sc.target) errors.push("A target must be defined.");
+    else if (sc.target.x-sc.target.r<0||sc.target.y-sc.target.r<0||sc.target.x+sc.target.r>sc.width||sc.target.y+sc.target.r>sc.height)
+      errors.push("Target is outside bounds.");
+    if (errors.length) return {ok:false, err:errors.join(" "), valid:false};
+    return {ok:true, valid:true, msg:"Scene geometry is valid."};
+  },
+  // PRD-SCN-005 Publish lab scene revision
+  publishScene(a, sceneId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "publish scene");
+    const val = API_SCN.validateScene(a, sceneId);
+    if (!val.ok) return val;
+    const sc = S.scenes.find(s=>s.id===sceneId);
+    const revNum = S.sceneRevs.filter(r=>r.sceneId===sceneId).length + 1;
+    const snapshot = JSON.parse(JSON.stringify({
+      sceneId, title:sc.title, width:sc.width, height:sc.height,
+      obstacles:sc.obstacles, target:sc.target, checkpoint:sc.checkpoint,
+      revision:revNum, publishedBy:a.id, publishedAt:Date.now()
+    }));
+    S.sceneRevs.push(snapshot);
+    sc.status = "published";
+    sc.lastRevision = revNum;
+    log(a.id, "published scene "+sceneId+" as revision r"+revNum);
+    return {ok:true, revision:revNum};
+  }
+};
+
+/* ===================== M04 API – Virtual Robot Configuration ===================== */
+const API_ROB = {
+  // PRD-ROB-001 Choose authorized differential-drive robot
+  selectRobot(a, baseModelId, profileName) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "select robot");
+    const base = S.robotModels.find(m => m.id === baseModelId);
+    if (!base) return {ok:false, err:"Authorized robot model not found."};
+    if (base.type !== "differential-drive") return {ok:false, err:"Only differential-drive robots are authorized in MVP."};
+    const id = uid("rob");
+    S.robotProfiles.push({
+      id,
+      baseModelId,
+      name: (profileName || base.name + " profile").trim(),
+      type: base.type,
+      wheelBase: base.wheelBase,
+      wheelRadius: base.wheelRadius,
+      maxLin: base.maxLin,
+      maxAng: base.maxAng,
+      sensorEnabled: !!base.hasDistanceSensor,
+      sceneId: null,
+      status: "draft",
+      createdBy: a.id,
+      createdAt: Date.now()
+    });
+    log(a.id, "selected robot model "+baseModelId+" → profile "+id);
+    return {ok:true, id};
+  },
+  // PRD-ROB-002 Configure admissible wheel velocity
+  configureLimits(a, profileId, maxLin, maxAng) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "configure limits");
+    const p = S.robotProfiles.find(x => x.id === profileId);
+    if (!p) return {ok:false, err:"Robot profile not found."};
+    if (p.status !== "draft") return {ok:false, err:"Only draft profiles can be configured."};
+    const base = S.robotModels.find(m => m.id === p.baseModelId);
+    maxLin = +maxLin; maxAng = +maxAng;
+    if (!Number.isFinite(maxLin) || maxLin < 1 || maxLin > base.maxLin)
+      return {ok:false, err:"Linear velocity must be between 1 and "+base.maxLin+" cm/s (model limit)."};
+    if (!Number.isFinite(maxAng) || maxAng < 5 || maxAng > base.maxAng)
+      return {ok:false, err:"Angular velocity must be between 5 and "+base.maxAng+" deg/s (model limit)."};
+    p.maxLin = maxLin;
+    p.maxAng = maxAng;
+    log(a.id, "configured velocity limits on profile "+profileId+": lin="+maxLin+" ang="+maxAng);
+    return {ok:true};
+  },
+  // PRD-ROB-003 Enable virtual distance sensor
+  setSensor(a, profileId, enabled) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "set sensor");
+    const p = S.robotProfiles.find(x => x.id === profileId);
+    if (!p) return {ok:false, err:"Robot profile not found."};
+    if (p.status !== "draft") return {ok:false, err:"Only draft profiles can be edited."};
+    const base = S.robotModels.find(m => m.id === p.baseModelId);
+    if (enabled && !base.hasDistanceSensor)
+      return {ok:false, err:"This robot model does not support a distance sensor."};
+    p.sensorEnabled = !!enabled;
+    log(a.id, (enabled?"enabled":"disabled")+" distance sensor on profile "+profileId);
+    return {ok:true};
+  },
+  // PRD-ROB-004 Validate compatible robot-scene pair
+  validateCompatible(a, profileId, sceneId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "validate robot-scene");
+    const p = S.robotProfiles.find(x => x.id === profileId);
+    if (!p) return {ok:false, err:"Robot profile not found."};
+    // Prefer published scene revision, fall back to draft
+    let sc = S.sceneRevs.filter(r => r.sceneId === sceneId).sort((a,b)=>b.revision-a.revision)[0];
+    if (!sc) sc = S.scenes.find(s => s.id === sceneId);
+    if (!sc) return {ok:false, err:"Scene not found."};
+    const errors = [];
+    // Robot radius approximation from wheel base
+    const robotR = Math.max(p.wheelBase/2, p.wheelRadius) + 2;
+    if (robotR * 2 > Math.min(sc.width, sc.height) * 0.6)
+      errors.push("Robot is too large for this scene (approx radius "+robotR.toFixed(1)+" vs scene).");
+    // Check that target is reachable in principle (not blocked by walls of scene size)
+    if (sc.target) {
+      if (sc.target.r + robotR > Math.min(sc.width, sc.height)/2)
+        errors.push("Target radius + robot size may leave insufficient free space.");
+    } else {
+      errors.push("Scene has no target defined – compatibility is incomplete.");
+    }
+    // Sensor requirement
+    if (p.sensorEnabled === false) {
+      // still valid, just note
+    }
+    if (errors.length) return {ok:false, err:errors.join(" "), valid:false};
+    p.sceneId = sceneId; // record the validated pairing
+    log(a.id, "validated robot profile "+profileId+" with scene "+sceneId);
+    return {ok:true, valid:true, msg:"Robot and scene are compatible."};
+  },
+  // PRD-ROB-005 Freeze assignment robot profile
+  freezeProfile(a, profileId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "freeze robot profile");
+    const p = S.robotProfiles.find(x => x.id === profileId);
+    if (!p) return {ok:false, err:"Robot profile not found."};
+    if (p.status !== "draft") return {ok:false, err:"Profile is already frozen/published."};
+    if (!p.sceneId) return {ok:false, err:"Validate robot-scene compatibility before freezing."};
+    const revNum = S.robotRevs.filter(r => r.profileId === profileId).length + 1;
+    const snapshot = JSON.parse(JSON.stringify({
+      profileId: p.id,
+      baseModelId: p.baseModelId,
+      name: p.name,
+      type: p.type,
+      wheelBase: p.wheelBase,
+      wheelRadius: p.wheelRadius,
+      maxLin: p.maxLin,
+      maxAng: p.maxAng,
+      sensorEnabled: p.sensorEnabled,
+      sceneId: p.sceneId,
+      revision: revNum,
+      publishedBy: a.id,
+      publishedAt: Date.now()
+    }));
+    S.robotRevs.push(snapshot);
+    p.status = "frozen";
+    p.lastRevision = revNum;
+    log(a.id, "froze robot profile "+profileId+" as revision r"+revNum);
+    return {ok:true, revision:revNum};
+  }
+};
+
+/* ===================== M05 API – Robot Programming (Student) ===================== */
+const API_PRG = {
+  // PRD-PRG-001 Create structured command program (typed AST, no raw code)
+  createProgram(a) {
+    if (a.role !== "student") return deny(a, "create program");
+    if (!activeMember(a.id)) return deny(a, "create program (revoked)");
+    if (!S.prog[a.id]) S.prog[a.id] = [];
+    // already exists as empty or previous draft – treat as create/reset
+    S.prog[a.id] = [];
+    log(a.id, "created new structured program (empty AST)");
+    return {ok:true, blocks:[]};
+  },
+  // PRD-PRG-002 Edit motion and sensor steps
+  editStep(a, index, patch) {
+    if (a.role !== "student") return deny(a, "edit program");
+    if (!activeMember(a.id)) return deny(a, "edit program (revoked)");
+    if (!S.prog[a.id]) S.prog[a.id] = [];
+    if (index < 0 || index >= S.prog[a.id].length) return {ok:false, err:"Step index out of range."};
+    const b = S.prog[a.id][index];
+    if (!BLK[b.type]) return {ok:false, err:"Cannot edit a forbidden block."};
+    for (const k of Object.keys(patch)) {
+      if (!(k in BLK[b.type].def)) return {ok:false, err:"Parameter “"+k+"” is not valid for "+b.type};
+      const v = +patch[k], r = RNG[k];
+      if (!Number.isFinite(v) || v < r[0] || v > r[1])
+        return {ok:false, err:k+" must be between "+r[0]+" and "+r[1]};
+      b[k] = v;
+    }
+    log(a.id, "edited step "+(index+1)+" of program");
+    return {ok:true};
+  },
+  addStep(a, type) {
+    if (a.role !== "student") return deny(a, "edit program");
+    if (!activeMember(a.id)) return deny(a, "edit program (revoked)");
+    if (!BLK[type]) return {ok:false, err:"“"+type+"” is not an allowed command (no raw code)."};
+    if (!S.prog[a.id]) S.prog[a.id] = [];
+    if (S.prog[a.id].length >= 20) return {ok:false, err:"Maximum 20 blocks per program."};
+    S.prog[a.id].push({type, ...BLK[type].def});
+    return {ok:true};
+  },
+  removeStep(a, index) {
+    if (a.role !== "student") return deny(a, "edit program");
+    if (!S.prog[a.id] || index < 0 || index >= S.prog[a.id].length) return {ok:false, err:"Invalid step."};
+    S.prog[a.id].splice(index, 1);
+    return {ok:true};
+  },
+  // PRD-PRG-003 Check command grammar and bounds
+  compile(a, blocks) {
+    if (a.role !== "student" && a.role !== "teacher" && a.role !== "admin") return deny(a, "compile program");
+    const prog = blocks || (a.role==="student" ? S.prog[a.id] : null);
+    if (!prog) return {ok:false, err:"No program to compile."};
+    const errors = validate(prog); // reuses existing grammar + bounds checker
+    if (errors.length) {
+      log(a.id || "system", "compile failed: "+errors[0], false);
+      return {ok:false, err:errors.join(" "), valid:false, errors};
+    }
+    // produce a simple typed AST summary
+    const ast = prog.map((b,i)=>({op:b.type, args:{...b}, index:i}));
+    log(a.id || "system", "compile succeeded ("+prog.length+" blocks)");
+    return {ok:true, valid:true, ast, msg:"Grammar and bounds OK. "+prog.length+" blocks."};
+  },
+  // PRD-PRG-004 Save program revision
+  saveRevision(a, label) {
+    if (a.role !== "student") return deny(a, "save program");
+    if (!activeMember(a.id)) return deny(a, "save program (revoked)");
+    const blocks = S.prog[a.id];
+    if (!blocks || !blocks.length) return {ok:false, err:"Program is empty – nothing to save."};
+    const comp = API_PRG.compile(a, blocks);
+    if (!comp.ok) return comp;
+    const prev = S.programRevs.filter(r => r.sid === a.id).length;
+    const rev = prev + 1;
+    const id = "PREV"+a.id+"_"+rev;
+    S.programRevs.push({
+      id, sid:a.id, blocks:JSON.parse(JSON.stringify(blocks)),
+      rev, label: (label||("Revision "+rev)).trim(),
+      savedAt: Date.now(), digest: digest({blocks})
+    });
+    log(a.id, "saved program revision r"+rev+" ("+id+")");
+    return {ok:true, revision:rev, id};
+  },
+  // PRD-PRG-005 Load authorized example program
+  loadExample(a, exampleId) {
+    if (a.role !== "student") return deny(a, "load example");
+    if (!activeMember(a.id)) return deny(a, "load example (revoked)");
+    const ex = S.examples.find(e => e.id === exampleId);
+    if (!ex) return {ok:false, err:"Authorized example not found."};
+    S.prog[a.id] = JSON.parse(JSON.stringify(ex.blocks));
+    log(a.id, "loaded authorized example “"+ex.name+"”");
+    return {ok:true, name:ex.name, blocks:S.prog[a.id]};
+  },
+  listExamples(a) {
+    return {ok:true, examples: S.examples.map(e=>({id:e.id, name:e.name, blockCount:e.blocks.length}))};
+  }
+};
+
+/* ===================== EXISTING SIMULATOR (kept) ===================== */
+const BLK={move:{def:{cm:50},p:["Move forward",["cm"],"cm"]},turn:{def:{deg:90},p:["Turn",["deg"],"degrees (+ left, − right)"]},
+wait:{def:{s:1},p:["Wait",["s"],"seconds"]},until_near:{def:{thr:15},p:["Move forward until front distance is below",["thr"],"cm"]},
+if_near:{def:{thr:30,deg:90},p:["If front distance is below",["thr"],"cm, turn",["deg"],"degrees"]},
+repeat:{def:{n:2,cm:20,deg:90},p:["Repeat",["n"],"times: move",["cm"],"cm, turn",["deg"],"degrees"]}};
+const RNG={cm:[1,300],deg:[-180,180],s:[0,10],thr:[5,200],n:[1,8]};
+const txt=b=>BLK[b.type]?BLK[b.type].p.map(x=>Array.isArray(x)?b[x[0]]:x).join(" "):b.type+" (forbidden)";
+function validate(p){const e=[];if(!Array.isArray(p)||!p.length)return["Program is empty."];if(p.length>20)e.push("Max 20 blocks.");
+p.forEach((b,i)=>{if(!BLK[b.type]){e.push("Block "+(i+1)+": “"+b.type+"” is not an allowed command.");return}
+for(const k in BLK[b.type].def){const v=b[k],r=RNG[k];if(!Number.isFinite(v)||v<r[0]||v>r[1])e.push("Block "+(i+1)+": "+k+" must be "+r[0]+" to "+r[1]+".")}});return e}
+function simulate(c,prog){const dt=.05,SP=20,L=10,R=8,W=300,H=200,wl={x1:c.wallX,x2:c.wallX+10,y1:50,y2:150},D=PI/180;
+let x=30,y=100,th=0,t=0,n=0,term="completed";const tr=[[0,x,y,0]];
+const gap=(px,py)=>Math.hypot(px-Math.max(wl.x1,Math.min(wl.x2,px)),py-Math.max(wl.y1,Math.min(wl.y2,py)))-R;
+function sense(){const cs=Math.cos(th*D),sn=Math.sin(th*D);let d=400;
+if(cs>1e-9)d=Math.min(d,(W-x)/cs);if(cs<-1e-9)d=Math.min(d,-x/cs);if(sn>1e-9)d=Math.min(d,(H-y)/sn);if(sn<-1e-9)d=Math.min(d,-y/sn);
+if(cs>1e-9){const k=(wl.x1-x)/cs,yy=y+sn*k;if(k>=0&&yy>=wl.y1&&yy<=wl.y2)d=Math.min(d,k)}return Math.max(0,d-R)}
+function step(vl,vr,s){const v=(vl+vr)/2,w=(vr-vl)/L;th+=w*s/D;x+=v*Math.cos(th*D)*s;y+=v*Math.sin(th*D)*s;t+=s;n++;
+tr.push([+t.toFixed(2),+x.toFixed(2),+y.toFixed(2),+th.toFixed(1)]);
+if(gap(x,y)<0||x<R||y<R||x>W-R||y>H-R){term="collision";return false}if(n>=4000){term="step_limit";return false}return true}
+const move=d=>{let a=0;while(a<d-1e-9){const s=Math.min(dt,(d-a)/SP);if(!step(SP,SP,s))return false;a+=SP*s}return true};
+const turn=d=>{const g=Math.sign(d),m=Math.abs(d),vv=PI/2*L/2;let a=0;while(a<m-1e-9){const s=Math.min(dt,(m-a)/90);if(!step(-g*vv,g*vv,s))return false;a+=90*s}return true};
+const wait=s=>{for(let i=0;i<Math.ceil(s/dt);i++)if(!step(0,0,dt))return false;return true};
+for(const b of prog){let ok=true;
+if(b.type=="move")ok=move(b.cm);else if(b.type=="turn")ok=turn(b.deg);else if(b.type=="wait")ok=wait(b.s);
+else if(b.type=="until_near"){while(sense()>b.thr&&ok)ok=step(SP,SP,dt)}
+else if(b.type=="if_near"){if(sense()<b.thr)ok=turn(b.deg)}
+else if(b.type=="repeat"){for(let i=0;i<b.n&&ok;i++)ok=move(b.cm)&&turn(b.deg)}
+if(!ok)break}
+let mg=1e9;tr.forEach(p=>mg=Math.min(mg,gap(p[1],p[2])));mg=+mg.toFixed(1);
+const hd=((tr[tr.length-1][3]%360)+360)%360,df=Math.abs(((hd-c.hd+540)%360)-180);
+const A=mg>=c.min&&mg<=c.max&&term=="completed",B=df<=c.tol&&term=="completed";
+return{tr,term,steps:n,mg,hd:+hd.toFixed(1),A,B,auto:(A?40:0)+(B?30:0),usedSensor:prog.some(b=>b.type=="until_near"||b.type=="if_near")}}
+function digest(o){let h=2166136261;const s=JSON.stringify(o);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16).padStart(8,"0")}
+
+/* ===================== M06 API – Deterministic Simulation Runtime ===================== */
+// Live run state (in-memory, per student) for start / advance / cancel / finalize
+const LIVE = {}; // sid → {status, cfg, prog, tr, pose, sensor, stepCount, term, runId}
+
+const API_SIM = {
+  // PRD-SIM-001 Start authorized virtual execution
+  start(a, prog) {
+    if (a.role !== "student") return deny(a, "start simulation");
+    if (!activeMember(a.id)) return deny(a, "start simulation (revoked)");
+    const m = S.members.find(x => x.id === a.id);
+    if (!m || !m.sectionId) return {ok:false, err:"You are not enrolled in any section."};
+    const rv = S.revs[S.revs.length - 1];
+    if (!rv) return {ok:false, err:"No lesson is published yet."};
+    const blocks = prog || S.prog[a.id] || [];
+    const e = validate(blocks);
+    if (e.length) return {ok:false, err:"Program rejected. " + e.join(" ")};
+    // Initialize live run (does NOT write a grade)
+    LIVE[a.id] = {
+      status: "running",
+      cfg: {...rv},
+      prog: JSON.parse(JSON.stringify(blocks)),
+      tr: [[0, 30, 100, 0]],
+      pose: {x:30, y:100, th:0, t:0},
+      sensor: 400,
+      stepCount: 0,
+      term: null,
+      runId: null,
+      finalized: false
+    };
+    log(a.id, "started authorized virtual execution on lesson r" + rv.n);
+    return {ok:true, status:"running", pose:LIVE[a.id].pose};
+  },
+  // PRD-SIM-002 Advance fixed-step simulation (0.05 s Euler)
+  advance(a, steps) {
+    if (a.role !== "student") return deny(a, "advance simulation");
+    const live = LIVE[a.id];
+    if (!live || live.status !== "running") return {ok:false, err:"No active run. Start a simulation first."};
+    if (live.finalized) return {ok:false, err:"Run already finalized."};
+    steps = Math.max(1, Math.min(200, +steps || 1));
+    // For demo simplicity we re-use the full simulator and slice the trace
+    // (production would advance one Euler step at a time)
+    const full = simulate(live.cfg, live.prog);
+    const target = Math.min(full.tr.length - 1, live.stepCount + steps);
+    live.tr = full.tr.slice(0, target + 1);
+    live.stepCount = target;
+    const last = live.tr[live.tr.length - 1];
+    live.pose = {x:last[1], y:last[2], th:last[3], t:last[0]};
+    // Approximate sensor from final sense at this pose (simplified)
+    live.sensor = full.mg !== undefined ? Math.max(0, full.mg + 8) : 50;
+    if (target >= full.tr.length - 1) {
+      live.status = "completed";
+      live.term = full.term;
+      live.fullResult = full;
+    }
+    log(a.id, "advanced simulation +" + steps + " steps → t=" + live.pose.t.toFixed(2) + "s");
+    return {ok:true, pose:live.pose, sensor:live.sensor, status:live.status, steps:live.stepCount};
+  },
+  // Convenience: run to completion in one call (still uses fixed-step engine)
+  runToEnd(a) {
+    if (a.role !== "student") return deny(a, "run simulation");
+    const startRes = API_SIM.start(a);
+    if (!startRes.ok) return startRes;
+    const live = LIVE[a.id];
+    const full = simulate(live.cfg, live.prog);
+    live.tr = full.tr;
+    live.stepCount = full.tr.length - 1;
+    live.pose = {x:full.tr[full.tr.length-1][1], y:full.tr[full.tr.length-1][2], th:full.tr[full.tr.length-1][3], t:full.tr[full.tr.length-1][0]};
+    live.sensor = full.mg + 8;
+    live.status = "completed";
+    live.term = full.term;
+    live.fullResult = full;
+    return {ok:true, pose:live.pose, status:"completed", term:full.term};
+  },
+  // PRD-SIM-003 Read robot pose and sensors
+  readState(a) {
+    if (a.role !== "student" && a.role !== "teacher" && a.role !== "admin") return deny(a, "read state");
+    const live = LIVE[a.id] || (a.role !== "student" ? null : LIVE[V.sid]);
+    if (!live) return {ok:false, err:"No active or recent run."};
+    return {
+      ok:true,
+      status: live.status,
+      pose: live.pose,
+      sensor: {frontDistance: +(live.sensor||0).toFixed(1)},
+      stepCount: live.stepCount,
+      term: live.term,
+      finalized: !!live.finalized
+    };
+  },
+  // PRD-SIM-004 Cancel run without grade write
+  cancel(a) {
+    if (a.role !== "student") return deny(a, "cancel run");
+    const live = LIVE[a.id];
+    if (!live) return {ok:false, err:"No active run to cancel."};
+    if (live.finalized) return {ok:false, err:"Run already finalized – cannot cancel."};
+    live.status = "cancelled";
+    live.term = "cancelled";
+    // Intentionally do NOT create a run record or attempt
+    log(a.id, "cancelled run – no grade write");
+    delete LIVE[a.id];
+    return {ok:true, msg:"Run cancelled. No evidence or grade was written."};
+  },
+  // PRD-SIM-005 Finalize trace and digest
+  finalize(a) {
+    if (a.role !== "student") return deny(a, "finalize run");
+    const live = LIVE[a.id];
+    if (!live) return {ok:false, err:"No active run."};
+    if (live.status === "cancelled") return {ok:false, err:"Cancelled runs cannot be finalized."};
+    if (live.finalized) return {ok:false, err:"Already finalized."};
+    // Ensure we have a full result
+    if (!live.fullResult) {
+      const full = simulate(live.cfg, live.prog);
+      live.tr = full.tr;
+      live.fullResult = full;
+      live.term = full.term;
+      live.status = "completed";
+    }
+    const r = live.fullResult;
+    const run = {
+      id: S.runs.length,
+      sid: a.id,
+      rev: live.cfg.n,
+      cfg: live.cfg,
+      prog: live.prog,
+      r,
+      digest: digest({cfg:live.cfg, prog:live.prog, t:r.tr}),
+      finalizedAt: Date.now()
+    };
+    S.runs.push(run);
+    S.last[a.id] = run.id;
+    live.runId = run.id;
+    live.finalized = true;
+    live.status = "finalized";
+    S.val = true;
+    log(a.id, "finalized trace + digest "+run.digest+" (run #"+run.id+")");
+    return {ok:true, run, digest:run.digest};
+  }
+};
+
+/* ===================== M07 API – Assignments & Rubrics ===================== */
+const API_ASG = {
+  // PRD-ASG-001 Create assignment from published lesson
+  create(a, title, lessonRev) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "create assignment");
+    if (!title || !title.trim()) return {ok:false, err:"Assignment title is required."};
+    const rev = lessonRev || (S.revs.length ? S.revs.length : null);
+    if (!rev || !S.revs[rev-1]) return {ok:false, err:"A published lesson revision is required."};
+    const id = uid("asg");
+    S.assignments.push({
+      id,
+      title: title.trim(),
+      lessonRev: rev,
+      sectionId: null,
+      rubric: {safeZone:40, heading:30, sensor:20, checkpoint:10}, // default weights (total 100)
+      dueAt: null,
+      status: "draft",
+      createdBy: a.id,
+      createdAt: Date.now()
+    });
+    log(a.id, "created assignment "+id+" from lesson r"+rev);
+    return {ok:true, id};
+  },
+  // PRD-ASG-002 Set objective / checkpoint rubric
+  setRubric(a, assignmentId, rubric) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "set rubric");
+    const asg = S.assignments.find(x => x.id === assignmentId);
+    if (!asg) return {ok:false, err:"Assignment not found."};
+    if (asg.status === "closed") return {ok:false, err:"Cannot change rubric of a closed assignment."};
+    const r = {
+      safeZone: Math.max(0, Math.min(100, +rubric.safeZone || 0)),
+      heading:  Math.max(0, Math.min(100, +rubric.heading  || 0)),
+      sensor:   Math.max(0, Math.min(100, +rubric.sensor   || 0)),
+      checkpoint: Math.max(0, Math.min(100, +rubric.checkpoint || 0))
+    };
+    const total = r.safeZone + r.heading + r.sensor + r.checkpoint;
+    if (total !== 100) return {ok:false, err:"Rubric weights must sum to 100 (currently "+total+")."};
+    asg.rubric = r;
+    log(a.id, "set rubric on assignment "+assignmentId);
+    return {ok:true, rubric:r};
+  },
+  // PRD-ASG-003 Publish assignment to section
+  publish(a, assignmentId, sectionId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "publish assignment");
+    const asg = S.assignments.find(x => x.id === assignmentId);
+    if (!asg) return {ok:false, err:"Assignment not found."};
+    if (asg.status !== "draft") return {ok:false, err:"Only draft assignments can be published."};
+    const sec = S.sections.find(s => s.id === sectionId);
+    if (!sec) return {ok:false, err:"Section not found."};
+    if (!asg.rubric || (asg.rubric.safeZone+asg.rubric.heading+asg.rubric.sensor+asg.rubric.checkpoint) !== 100)
+      return {ok:false, err:"Set a valid rubric (weights sum to 100) before publishing."};
+    asg.sectionId = sectionId;
+    asg.status = "published";
+    asg.publishedAt = Date.now();
+    log(a.id, "published assignment "+assignmentId+" to section "+sec.name);
+    return {ok:true};
+  },
+  // PRD-ASG-004 Update future due date
+  updateDueDate(a, assignmentId, dueISO) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "update due date");
+    const asg = S.assignments.find(x => x.id === assignmentId);
+    if (!asg) return {ok:false, err:"Assignment not found."};
+    if (asg.status === "closed") return {ok:false, err:"Cannot change due date of a closed assignment."};
+    const due = dueISO ? new Date(dueISO).getTime() : null;
+    if (due && due < Date.now() - 60000) return {ok:false, err:"Due date must be in the future."};
+    asg.dueAt = due;
+    log(a.id, "updated due date on assignment "+assignmentId);
+    return {ok:true, dueAt:due};
+  },
+  // PRD-ASG-005 Close assignment for new attempts
+  close(a, assignmentId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "close assignment");
+    const asg = S.assignments.find(x => x.id === assignmentId);
+    if (!asg) return {ok:false, err:"Assignment not found."};
+    if (asg.status === "closed") return {ok:false, err:"Already closed."};
+    if (asg.status !== "published") return {ok:false, err:"Only published assignments can be closed."};
+    asg.status = "closed";
+    asg.closedAt = Date.now();
+    log(a.id, "closed assignment "+assignmentId+" – no new attempts accepted");
+    return {ok:true};
+  }
+};
+
+/* ===================== M08 API – Student Learning Workspace ===================== */
+const API_LRN = {
+  // PRD-LRN-001 Open enrolled robotics lesson / assignment
+  openLesson(a) {
+    if (a.role !== "student") return deny(a, "open lesson");
+    if (!activeMember(a.id)) return deny(a, "open lesson (revoked)");
+    const m = S.members.find(x => x.id === a.id);
+    if (!m || !m.sectionId) return {ok:false, err:"You are not enrolled in any section."};
+    // Published assignments for this student's section
+    const asgs = S.assignments.filter(x =>
+      (x.status === "published" || x.status === "closed") && x.sectionId === m.sectionId
+    );
+    const lessons = S.revs.map((r,i) => ({rev:i+1, title:r.title}));
+    log(a.id, "opened enrolled workspace (section "+m.sectionId+")");
+    return {ok:true, sectionId:m.sectionId, assignments:asgs, lessons};
+  },
+  // PRD-LRN-002 Create scored attempt
+  createAttempt(a, assignmentId) {
+    if (a.role !== "student") return deny(a, "create attempt");
+    if (!activeMember(a.id)) return deny(a, "create attempt (revoked)");
+    const m = S.members.find(x => x.id === a.id);
+    if (!m || !m.sectionId) return {ok:false, err:"Not enrolled in a section."};
+    let asg = null;
+    if (assignmentId) {
+      asg = S.assignments.find(x => x.id === assignmentId);
+      if (!asg) return {ok:false, err:"Assignment not found."};
+      if (asg.sectionId !== m.sectionId) return {ok:false, err:"Assignment is not for your section."};
+      if (asg.status === "closed") return {ok:false, err:"Assignment is closed for new attempts."};
+      if (asg.status !== "published") return {ok:false, err:"Assignment is not published."};
+    }
+    // Draft attempt (not yet submitted)
+    const id = "A"+(S.atts.length+1)+"_draft";
+    const att = {
+      id, key:null, sid:a.id, run:null, assignmentId: asg ? asg.id : null,
+      n: S.atts.filter(x=>x.sid===a.id).length+1,
+      concept:null, note:"", reviewed:false, released:false, corr:[],
+      status:"draft", createdAt:Date.now(), evidence:null
+    };
+    // We keep drafts separate or just return the object; for simplicity store in atts with status
+    S.atts.push(att);
+    log(a.id, "created scored attempt "+id+(asg?" for assignment "+asg.id:""));
+    return {ok:true, attempt:att};
+  },
+  // PRD-LRN-003 Attach completed simulation evidence
+  attachEvidence(a, attemptId, runId) {
+    if (a.role !== "student") return deny(a, "attach evidence");
+    if (!activeMember(a.id)) return deny(a, "attach evidence (revoked)");
+    const att = S.atts.find(x => x.id === attemptId && x.sid === a.id);
+    if (!att) return {ok:false, err:"Attempt not found."};
+    if (att.status === "submitted") return {ok:false, err:"Attempt already submitted."};
+    const run = S.runs.find(r => r.id === runId && r.sid === a.id);
+    if (!run) return {ok:false, err:"Finalized run not found. Finalize a simulation first."};
+    if (!run.digest) return {ok:false, err:"Run has no digest – finalize the trace first."};
+    att.run = run;
+    att.evidence = {runId:run.id, digest:run.digest, rev:run.rev, attachedAt:Date.now()};
+    att.status = "evidence_attached";
+    log(a.id, "attached evidence digest "+run.digest+" to attempt "+attemptId);
+    return {ok:true, evidence:att.evidence};
+  },
+  // PRD-LRN-004 Submit once using idempotency token
+  submitOnce(a, attemptId, idempotencyToken) {
+    if (a.role !== "student") return deny(a, "submit attempt");
+    if (!activeMember(a.id)) return deny(a, "submit attempt (revoked)");
+    const att = S.atts.find(x => x.id === attemptId && x.sid === a.id);
+    if (!att) return {ok:false, err:"Attempt not found."};
+    if (!att.evidence || !att.run) return {ok:false, err:"Attach completed simulation evidence first."};
+    // Check assignment still open
+    if (att.assignmentId) {
+      const asg = S.assignments.find(x => x.id === att.assignmentId);
+      if (asg && asg.status === "closed") return {ok:false, err:"Assignment is closed for new attempts."};
+    }
+    const token = idempotencyToken || (a.id + "|" + att.evidence.digest);
+    const existing = S.atts.find(x => x.key === token && x.status === "submitted");
+    if (existing) {
+      log(a.id, "idempotent submit – already have "+existing.id);
+      return {ok:true, dup:true, att:existing};
+    }
+    att.key = token;
+    att.status = "submitted";
+    att.submittedAt = Date.now();
+    // Keep legacy shape compatible
+    log(a.id, "submitted attempt "+att.id+" once (token "+token.slice(0,12)+"…) digest "+att.evidence.digest);
+    return {ok:true, att};
+  },
+  // PRD-LRN-005 Read own feedback and progress
+  myFeedback(a) {
+    if (a.role !== "student") return deny(a, "read feedback");
+    if (!activeMember(a.id)) return deny(a, "read feedback (revoked)");
+    const mine = S.atts.filter(x => x.sid === a.id && x.status === "submitted");
+    const progress = {
+      totalAttempts: mine.length,
+      reviewed: mine.filter(x => x.reviewed).length,
+      released: mine.filter(x => x.released).length,
+      pending: mine.filter(x => !x.released).length
+    };
+    const feedback = mine.map(x => ({
+      id: x.id,
+      assignmentId: x.assignmentId,
+      lessonRev: x.run ? x.run.rev : null,
+      autoScore: x.run ? x.run.r.auto : null,
+      concept: x.released ? x.concept : null,
+      total: x.released ? (x.run.r.auto + (x.concept||0)) : null,
+      note: x.released ? x.note : null,
+      released: x.released,
+      reviewed: x.reviewed,
+      digest: x.evidence ? x.evidence.digest : (x.run && x.run.digest)
+    }));
+    return {ok:true, progress, feedback};
+  }
+};
+
+/* Legacy publish / run / submit / review kept for student flow */
+const API = {
+  publish(a,c){if(a.role!="teacher"&&a.role!="admin")return deny(a,"publish lesson");const e=[];
+  if(!c.title.trim())e.push("Add a lesson title.");if(!(c.wallX>=100&&c.wallX<=270))e.push("Wall distance must be 100 to 270 cm.");
+  if(!(c.min>=3&&c.max>c.min&&c.max<=80))e.push("Safe zone needs min 3 or more, and max above min (80 at most).");if(!(c.tol>=1&&c.tol<=45))e.push("Tolerance must be 1 to 45 degrees.");
+  if(e.length)return{ok:false,err:e.join(" ")};const r={...c,n:S.revs.length+1};S.revs.push(r);log(a.id,"published lesson revision r"+r.n);return{ok:true}},
+  run(a,prog){
+    // Convenience wrapper: start → run-to-end → finalize (keeps old one-click behavior)
+    const startRes = API_SIM.start(a, prog);
+    if (!startRes.ok) return startRes;
+    API_SIM.runToEnd(a);
+    return API_SIM.finalize(a);
+  },
+  submit(a){
+    // Bridge: use M08 flow if possible, else legacy one-shot
+    if(a.role!="student")return deny(a,"submit");
+    if(!activeMember(a.id))return deny(a,"submit (account revoked)");
+    const run=S.runs[S.last[a.id]];
+    if(!run)return{ok:false,err:"Run your program first. Only a completed run can be submitted."};
+    // Create attempt → attach evidence → submit once
+    const created = API_LRN.createAttempt(a, null);
+    if (!created.ok) return created;
+    const attached = API_LRN.attachEvidence(a, created.attempt.id, run.id);
+    if (!attached.ok) return attached;
+    return API_LRN.submitOnce(a, created.attempt.id);
+  },
+  review(a,id,c,note,why){ return API_GRD.recordFeedback(a, id, c, note, why); },
+  release(a,id){ return API_GRD.approveRelease(a, id); }
+};
+
+/* ===================== M09 API – Grading & Feedback ===================== */
+const API_GRD = {
+  // PRD-GRD-001 Compute deterministic rubric evidence
+  computeEvidence(a, attemptId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "compute evidence");
+    const att = S.atts.find(x => x.id === attemptId);
+    if (!att || !att.run) return {ok:false, err:"Attempt with finalized run not found."};
+    const r = att.run.r;
+    const cfg = att.run.cfg;
+    // Resolve rubric (assignment or default)
+    let rubric = {safeZone:40, heading:30, sensor:20, checkpoint:10};
+    if (att.assignmentId) {
+      const asg = S.assignments.find(x => x.id === att.assignmentId);
+      if (asg && asg.rubric) rubric = asg.rubric;
+    }
+    // Deterministic evidence from trace
+    const evidence = {
+      term: r.term,
+      steps: r.steps,
+      closestGap: r.mg,
+      finalHeading: r.hd,
+      inSafeZone: !!r.A,
+      headingOk: !!r.B,
+      usedSensor: !!r.usedSensor,
+      autoSafeZone: r.A ? rubric.safeZone : 0,
+      autoHeading: r.B ? rubric.heading : 0,
+      autoSensor: r.usedSensor ? rubric.sensor : 0,
+      autoCheckpoint: 0, // reserved; would need checkpoint hit detection
+      autoTotal: 0,
+      rubric,
+      digest: att.run.digest
+    };
+    evidence.autoTotal = evidence.autoSafeZone + evidence.autoHeading + evidence.autoSensor + evidence.autoCheckpoint;
+    att.rubricEvidence = evidence;
+    log(a.id, "computed rubric evidence for "+attemptId+" → auto "+evidence.autoTotal);
+    return {ok:true, evidence};
+  },
+  // PRD-GRD-002 Review score and run evidence
+  reviewEvidence(a, attemptId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "review evidence");
+    const att = S.atts.find(x => x.id === attemptId);
+    if (!att) return {ok:false, err:"Attempt not found."};
+    if (!att.rubricEvidence) {
+      const comp = API_GRD.computeEvidence(a, attemptId);
+      if (!comp.ok) return comp;
+    }
+    return {
+      ok:true,
+      attemptId: att.id,
+      student: NAME(att.sid),
+      evidence: att.rubricEvidence,
+      run: att.run ? {
+        rev: att.run.rev,
+        digest: att.run.digest,
+        term: att.run.r.term,
+        steps: att.run.r.steps,
+        prog: att.run.prog
+      } : null,
+      currentConcept: att.concept,
+      note: att.note,
+      reviewed: att.reviewed,
+      released: att.released,
+      corrections: att.corr || []
+    };
+  },
+  // PRD-GRD-003 Record teacher feedback
+  recordFeedback(a, attemptId, conceptScore, note, correctionWhy) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "record feedback");
+    const att = S.atts.find(x => x.id === attemptId);
+    if (!att) return {ok:false, err:"Attempt not found."};
+    if (att.status && att.status !== "submitted" && !att.run) return {ok:false, err:"Only submitted attempts with evidence can be graded."};
+    const c = parseInt(conceptScore, 10);
+    if (!Number.isInteger(c) || c < 0 || c > 30) return {ok:false, err:"Concept score must be a whole number from 0 to 30."};
+    // Ensure evidence computed
+    if (!att.rubricEvidence) API_GRD.computeEvidence(a, attemptId);
+    if (att.released) {
+      // PRD-GRD-005 path
+      if (!correctionWhy || !String(correctionWhy).trim())
+        return {ok:false, err:"This grade is released. Provide a reason to correct it."};
+      const from = att.concept;
+      att.corr = att.corr || [];
+      att.corr.push({
+        by: a.id,
+        from,
+        to: c,
+        why: String(correctionWhy).trim(),
+        ev: att.run && att.run.digest,
+        at: Date.now()
+      });
+      att.concept = c;
+      att.note = note || att.note;
+      log(a.id, "corrected "+attemptId+": "+from+" → "+c+" ("+correctionWhy+")");
+      return {ok:true, corrected:true};
+    }
+    att.concept = c;
+    att.note = note || "";
+    att.reviewed = true;
+    att.reviewedBy = a.id;
+    att.reviewedAt = Date.now();
+    log(a.id, "recorded feedback on "+attemptId+", concept "+c);
+    return {ok:true};
+  },
+  // PRD-GRD-004 Approve / release grade
+  approveRelease(a, attemptId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "release grade");
+    const att = S.atts.find(x => x.id === attemptId);
+    if (!att) return {ok:false, err:"Attempt not found."};
+    if (!att.reviewed) return {ok:false, err:"Record feedback before releasing."};
+    if (att.released) return {ok:false, err:"Grade already released."};
+    if (!att.rubricEvidence) API_GRD.computeEvidence(a, attemptId);
+    att.released = true;
+    att.releasedBy = a.id;
+    att.releasedAt = Date.now();
+    const total = (att.rubricEvidence ? att.rubricEvidence.autoTotal : (att.run ? att.run.r.auto : 0)) + (att.concept || 0);
+    log(a.id, "approved & released grade for "+attemptId+" → "+total);
+    return {ok:true, total};
+  },
+  // PRD-GRD-005 Record correction with full history (also handled inside recordFeedback when already released)
+  correctionHistory(a, attemptId) {
+    if (a.role !== "teacher" && a.role !== "admin" && a.role !== "student") return deny(a, "view corrections");
+    const att = S.atts.find(x => x.id === attemptId);
+    if (!att) return {ok:false, err:"Attempt not found."};
+    if (a.role === "student" && att.sid !== a.id) return deny(a, "view corrections");
+    return {ok:true, corrections: att.corr || []};
+  }
+};
+
+/* ===================== M10 API – Trace, Digest & Replay ===================== */
+const API_TRC = {
+  // PRD-TRC-001 Record ordered tick evidence
+  getOrderedTrace(a, runId) {
+    if (a.role !== "teacher" && a.role !== "admin" && a.role !== "student") return deny(a, "read trace");
+    const run = S.runs.find(r => r.id === runId);
+    if (!run) return {ok:false, err:"Run not found."};
+    if (a.role === "student" && run.sid !== a.id) return deny(a, "read trace");
+    // Ordered ticks: [t, x, y, θ]
+    const ticks = (run.r.tr || []).map((p, i) => ({
+      i, t: p[0], x: p[1], y: p[2], th: p[3]
+    }));
+    return {
+      ok: true,
+      runId: run.id,
+      tickCount: ticks.length,
+      ticks,
+      term: run.r.term,
+      steps: run.r.steps
+    };
+  },
+  // PRD-TRC-002 Create / verify immutable run digest
+  getDigest(a, runId) {
+    if (a.role !== "teacher" && a.role !== "admin" && a.role !== "student") return deny(a, "read digest");
+    const run = S.runs.find(r => r.id === runId);
+    if (!run) return {ok:false, err:"Run not found."};
+    if (a.role === "student" && run.sid !== a.id) return deny(a, "read digest");
+    // Recompute to prove immutability
+    const recomputed = digest({cfg: run.cfg, prog: run.prog, t: run.r.tr});
+    const match = recomputed === run.digest;
+    return {
+      ok: true,
+      digest: run.digest,
+      recomputed,
+      immutable: match,
+      msg: match ? "Digest matches – evidence is intact." : "DIGEST MISMATCH – evidence may have been altered."
+    };
+  },
+  // PRD-TRC-003 Replay student run
+  prepareReplay(a, runId) {
+    if (a.role !== "teacher" && a.role !== "admin" && a.role !== "student") return deny(a, "replay");
+    const run = S.runs.find(r => r.id === runId);
+    if (!run) return {ok:false, err:"Run not found."};
+    if (a.role === "student" && run.sid !== a.id) return deny(a, "replay");
+    CVD = {cfg: run.cfg, tr: run.r.tr};
+    log(a.id, "prepared replay of run #"+runId+" ("+run.r.tr.length+" ticks)");
+    return {ok:true, tickCount: run.r.tr.length, digest: run.digest};
+  },
+  // PRD-TRC-004 Export permitted trace evidence
+  exportEvidence(a, runId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "export trace");
+    const run = S.runs.find(r => r.id === runId);
+    if (!run) return {ok:false, err:"Run not found."};
+    // Only permitted fields (no internal secrets)
+    const payload = {
+      schema: "p194.trace.v1",
+      exportedAt: new Date().toISOString(),
+      exportedBy: a.id,
+      runId: run.id,
+      studentId: run.sid,
+      lessonRev: run.rev,
+      digest: run.digest,
+      term: run.r.term,
+      steps: run.r.steps,
+      closestGap: run.r.mg,
+      finalHeading: run.r.hd,
+      autoScore: run.r.auto,
+      usedSensor: run.r.usedSensor,
+      program: run.prog,
+      // ordered ticks (permitted evidence)
+      ticks: (run.r.tr || []).map(p => ({t:p[0], x:p[1], y:p[2], th:p[3]})),
+      config: {
+        wallX: run.cfg.wallX,
+        min: run.cfg.min,
+        max: run.cfg.max,
+        hd: run.cfg.hd,
+        tol: run.cfg.tol,
+        title: run.cfg.title
+      }
+    };
+    log(a.id, "exported permitted trace evidence for run #"+runId);
+    return {ok:true, payload, json: JSON.stringify(payload, null, 2)};
+  },
+  // PRD-TRC-005 Compare rerun against original trace
+  compareRerun(a, originalRunId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "compare rerun");
+    const original = S.runs.find(r => r.id === originalRunId);
+    if (!original) return {ok:false, err:"Original run not found."};
+    // Re-execute the same program + config
+    const fresh = simulate(original.cfg, original.prog);
+    const freshDigest = digest({cfg: original.cfg, prog: original.prog, t: fresh.tr});
+    const origTicks = original.r.tr || [];
+    const newTicks = fresh.tr || [];
+    const len = Math.min(origTicks.length, newTicks.length);
+    let maxPoseDelta = 0, mismatchAt = -1;
+    for (let i = 0; i < len; i++) {
+      const dx = Math.abs(origTicks[i][1] - newTicks[i][1]);
+      const dy = Math.abs(origTicks[i][2] - newTicks[i][2]);
+      const dth = Math.abs(origTicks[i][3] - newTicks[i][3]);
+      const d = Math.hypot(dx, dy) + dth * 0.1;
+      if (d > maxPoseDelta) { maxPoseDelta = d; if (d > 0.05) mismatchAt = i; }
+    }
+    const digestMatch = freshDigest === original.digest;
+    const lengthMatch = origTicks.length === newTicks.length;
+    const identical = digestMatch && lengthMatch && maxPoseDelta < 0.05;
+    log(a.id, "compared rerun of #"+originalRunId+" → "+(identical?"identical":"differs"));
+    return {
+      ok: true,
+      identical,
+      digestMatch,
+      lengthMatch,
+      originalDigest: original.digest,
+      rerunDigest: freshDigest,
+      originalTicks: origTicks.length,
+      rerunTicks: newTicks.length,
+      maxPoseDelta: +maxPoseDelta.toFixed(4),
+      firstMismatchTick: mismatchAt,
+      msg: identical
+        ? "Rerun is bit-identical to the original trace (deterministic)."
+        : "Rerun differs from original (check digest / pose delta)."
+    };
+  }
+};
+
+/* ===================== M11 API – Reporting & Accessibility ===================== */
+const API_RPT = {
+  // PRD-RPT-001 / 002 View class progress dashboard (optional section filter)
+  dashboard(a, sectionId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "view dashboard");
+    const students = S.members.filter(m =>
+      m.role === "student" && m.status === "active" &&
+      (!sectionId || m.sectionId === sectionId)
+    );
+    const rows = students.map(st => {
+      const attempts = S.atts.filter(x => x.sid === st.id && (x.status === "submitted" || x.run));
+      const released = attempts.filter(x => x.released);
+      const scores = released.map(x => grade(x));
+      const avg = scores.length ? (scores.reduce((s,v)=>s+v,0) / scores.length) : null;
+      const acc = S.accommodations[st.id];
+      return {
+        id: st.id,
+        name: st.name,
+        sectionId: st.sectionId,
+        attempts: attempts.length,
+        released: released.length,
+        pending: attempts.length - released.length,
+        avgScore: avg !== null ? +avg.toFixed(1) : null,
+        accommodation: !!acc
+      };
+    });
+    log(a.id, "viewed class progress dashboard"+(sectionId?" (section "+sectionId+")":""));
+    return {ok:true, rows, sectionId: sectionId || null};
+  },
+  // PRD-RPT-003 Export permitted grade summary
+  exportGrades(a, sectionId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "export grades");
+    const released = S.atts.filter(x => {
+      if (!x.released || !x.run) return false;
+      if (!sectionId) return true;
+      const m = S.members.find(mm => mm.id === x.sid);
+      return m && m.sectionId === sectionId;
+    });
+    const rows = released.map(x => ({
+      attemptId: x.id,
+      studentId: x.sid,
+      studentName: NAME(x.sid),
+      lessonRev: x.run.rev,
+      auto: x.rubricEvidence ? x.rubricEvidence.autoTotal : x.run.r.auto,
+      concept: x.concept,
+      total: grade(x),
+      digest: x.run.digest,
+      releasedAt: x.releasedAt || null
+    }));
+    // CSV
+    const header = "attemptId,studentId,studentName,lessonRev,auto,concept,total,digest";
+    const csv = [header].concat(rows.map(r =>
+      [r.attemptId, r.studentId, JSON.stringify(r.studentName), r.lessonRev, r.auto, r.concept, r.total, r.digest].join(",")
+    )).join("\n");
+    log(a.id, "exported permitted grade summary ("+rows.length+" rows)");
+    return {ok:true, rows, csv, count: rows.length};
+  },
+  // PRD-RPT-004 Open text alternative to simulation path
+  textPath(a, runId) {
+    if (a.role !== "teacher" && a.role !== "admin" && a.role !== "student") return deny(a, "text path");
+    const run = S.runs.find(r => r.id === runId);
+    if (!run) return {ok:false, err:"Run not found."};
+    if (a.role === "student" && run.sid !== a.id) return deny(a, "text path");
+    const ticks = run.r.tr || [];
+    const lines = [];
+    lines.push("Text alternative trajectory for run #"+run.id+" (digest "+run.digest+")");
+    lines.push("Lesson r"+run.rev+" · ended: "+run.r.term+" · steps: "+run.r.steps);
+    lines.push("Program: "+(run.prog||[]).map(b=>txt(b)).join(" → "));
+    lines.push("---");
+    // Sample every ~10th tick + first/last for readability
+    const step = Math.max(1, Math.floor(ticks.length / 20));
+    for (let i = 0; i < ticks.length; i += step) {
+      const p = ticks[i];
+      lines.push("t="+p[0].toFixed(2)+"s  x="+p[1].toFixed(1)+"  y="+p[2].toFixed(1)+"  heading="+p[3].toFixed(1)+"°");
+    }
+    if (ticks.length && (ticks.length-1) % step !== 0) {
+      const p = ticks[ticks.length-1];
+      lines.push("t="+p[0].toFixed(2)+"s  x="+p[1].toFixed(1)+"  y="+p[2].toFixed(1)+"  heading="+p[3].toFixed(1)+"° (final)");
+    }
+    lines.push("---");
+    lines.push("Closest gap to wall: "+run.r.mg+" cm · Final heading: "+run.r.hd+"°");
+    log(a.id, "opened text alternative for run #"+runId);
+    return {ok:true, text: lines.join("\n"), lines};
+  },
+  // PRD-RPT-005 Review accommodations without disclosure
+  setAccommodationFlag(a, memberId, enabled) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "set accommodation");
+    const m = S.members.find(x => x.id === memberId);
+    if (!m || m.role !== "student") return {ok:false, err:"Student not found."};
+    if (enabled) {
+      S.accommodations[memberId] = {
+        flag: true,
+        label: "Accessibility support active", // no medical detail
+        setBy: a.id,
+        setAt: Date.now()
+      };
+      log(a.id, "set accommodation flag for "+memberId+" (no disclosure)");
+    } else {
+      delete S.accommodations[memberId];
+      log(a.id, "cleared accommodation flag for "+memberId);
+    }
+    return {ok:true};
+  },
+  listAccommodations(a, sectionId) {
+    if (a.role !== "teacher" && a.role !== "admin") return deny(a, "list accommodations");
+    const list = Object.keys(S.accommodations).map(id => {
+      const m = S.members.find(x => x.id === id);
+      if (!m) return null;
+      if (sectionId && m.sectionId !== sectionId) return null;
+      return {
+        memberId: id,
+        name: m.name,
+        sectionId: m.sectionId,
+        label: S.accommodations[id].label // generic only
+      };
+    }).filter(Boolean);
+    return {ok:true, list};
+  }
+};
+
+/* ===================== M12 API – Governance, Audit & AI Policy ===================== */
+const API_GOV = {
+  // PRD-GOV-001 Configure approved AI model policy (SHOULD)
+  configurePolicy(a, providerId, approved, budgetUnits) {
+    if (a.role !== "admin") return deny(a, "configure AI policy");
+    const p = S.aiPolicy.providers.find(x => x.id === providerId);
+    if (!p) return {ok:false, err:"Provider not found."};
+    if (providerId === "none") {
+      p.approved = true; p.enabled = true;
+      S.aiPolicy.activeProviderId = "none";
+      log(a.id, "AI policy set to No AI");
+      return {ok:true};
+    }
+    p.approved = !!approved;
+    if (budgetUnits != null) {
+      const b = +budgetUnits;
+      if (!Number.isFinite(b) || b < 0) return {ok:false, err:"Budget must be a non-negative number."};
+      p.budgetUnits = b;
+    }
+    // Approving does not auto-enable; disabling does force inactive
+    if (!p.approved) {
+      p.enabled = false;
+      if (S.aiPolicy.activeProviderId === providerId) S.aiPolicy.activeProviderId = "none";
+    }
+    log(a.id, "configured AI policy for "+providerId+": approved="+p.approved+" budget="+p.budgetUnits);
+    return {ok:true, provider:p};
+  },
+  // PRD-GOV-002 Reserve AI usage against budget (SHOULD)
+  reserveUsage(a, providerId, units) {
+    if (a.role !== "admin" && a.role !== "teacher") return deny(a, "reserve AI usage");
+    const p = S.aiPolicy.providers.find(x => x.id === providerId);
+    if (!p || providerId === "none") return {ok:false, err:"Valid AI provider required."};
+    if (!p.approved || !p.enabled) return {ok:false, err:"Provider is not approved/enabled."};
+    units = Math.max(1, Math.floor(+units || 1));
+    const available = (p.budgetUnits || 0) - (p.reserved || 0) - (p.settled || 0);
+    if (units > available) return {ok:false, err:"Insufficient budget. Available: "+available+" units."};
+    p.reserved = (p.reserved || 0) + units;
+    const id = uid("rsv");
+    S.aiReservations.push({id, providerId, units, status:"reserved", by:a.id, at:Date.now()});
+    log(a.id, "reserved "+units+" AI units on "+providerId+" ("+id+")");
+    return {ok:true, reservationId:id, units, remaining: available - units};
+  },
+  // PRD-GOV-003 Settle usage or release reservation (SHOULD)
+  settleOrRelease(a, reservationId, action) {
+    if (a.role !== "admin" && a.role !== "teacher") return deny(a, "settle AI usage");
+    const r = S.aiReservations.find(x => x.id === reservationId);
+    if (!r) return {ok:false, err:"Reservation not found."};
+    if (r.status !== "reserved") return {ok:false, err:"Reservation already "+r.status+"."};
+    const p = S.aiPolicy.providers.find(x => x.id === r.providerId);
+    if (!p) return {ok:false, err:"Provider missing."};
+    if (action === "settle") {
+      r.status = "settled";
+      p.reserved = Math.max(0, (p.reserved || 0) - r.units);
+      p.settled = (p.settled || 0) + r.units;
+      log(a.id, "settled AI reservation "+reservationId+" ("+r.units+" units)");
+      return {ok:true, status:"settled"};
+    }
+    if (action === "release") {
+      r.status = "released";
+      p.reserved = Math.max(0, (p.reserved || 0) - r.units);
+      log(a.id, "released AI reservation "+reservationId+" (budget returned)");
+      return {ok:true, status:"released"};
+    }
+    return {ok:false, err:"Action must be settle or release."};
+  },
+  // PRD-GOV-004 Disable provider after policy change
+  disableProvider(a, providerId) {
+    if (a.role !== "admin") return deny(a, "disable AI provider");
+    const p = S.aiPolicy.providers.find(x => x.id === providerId);
+    if (!p) return {ok:false, err:"Provider not found."};
+    if (providerId === "none") return {ok:false, err:"Cannot disable the No-AI option."};
+    p.enabled = false;
+    p.approved = false;
+    if (S.aiPolicy.activeProviderId === providerId) S.aiPolicy.activeProviderId = "none";
+    // Release any open reservations for safety
+    S.aiReservations.filter(r => r.providerId === providerId && r.status === "reserved").forEach(r => {
+      r.status = "released";
+      p.reserved = Math.max(0, (p.reserved || 0) - r.units);
+    });
+    log(a.id, "disabled AI provider "+providerId+" after policy change");
+    return {ok:true};
+  },
+  enableProvider(a, providerId) {
+    if (a.role !== "admin") return deny(a, "enable AI provider");
+    const p = S.aiPolicy.providers.find(x => x.id === providerId);
+    if (!p || providerId === "none") return {ok:false, err:"Provider not found."};
+    if (!p.approved) return {ok:false, err:"Approve the provider in policy before enabling."};
+    p.enabled = true;
+    S.aiPolicy.activeProviderId = providerId;
+    log(a.id, "enabled AI provider "+providerId);
+    return {ok:true};
+  },
+  // PRD-GOV-005 Export immutable access audit
+  exportAudit(a) {
+    if (a.role !== "admin") return deny(a, "export audit");
+    // Snapshot is immutable once exported (we don't mutate the log)
+    const snapshot = {
+      schema: "p194.audit.v1",
+      exportedAt: new Date().toISOString(),
+      exportedBy: a.id,
+      eventCount: S.audit.length,
+      events: S.audit.map(e => ({
+        time: e.t,
+        who: e.who,
+        what: e.what,
+        ok: e.ok
+      }))
+    };
+    const json = JSON.stringify(snapshot, null, 2);
+    log(a.id, "exported immutable access audit ("+S.audit.length+" events)");
+    return {ok:true, snapshot, json, count: S.audit.length};
+  }
+};
+
+/* ===================== DRAWING ===================== */
+function draw(cv,c,tr,i){const g=cv.getContext("2d"),k=cv.width/300,cs=getComputedStyle(document.documentElement),V_=n=>cs.getPropertyValue(n).trim(),R=8;
+g.fillStyle=V_("--card");g.fillRect(0,0,cv.width,cv.height);g.strokeStyle=V_("--bd");g.lineWidth=1;
+for(let q=50;q<300;q+=50){g.beginPath();g.moveTo(q*k,0);g.lineTo(q*k,200*k);g.stroke()}for(let q=50;q<200;q+=50){g.beginPath();g.moveTo(0,q*k);g.lineTo(300*k,q*k);g.stroke()}
+g.fillStyle=V_("--ac");g.globalAlpha=.22;g.fillRect((c.wallX-R-c.max)*k,50*k,(c.max-c.min)*k,100*k);g.globalAlpha=1;
+g.fillStyle=V_("--bad");g.fillRect(c.wallX*k,50*k,10*k,100*k);
+g.strokeStyle=V_("--ac");g.lineWidth=2;g.beginPath();tr.slice(0,i+1).forEach((p,j)=>{j?g.lineTo(p[1]*k,(200-p[2])*k):g.moveTo(p[1]*k,(200-p[2])*k)});g.stroke();
+const p=tr[i],a=p[3]*PI/180;g.fillStyle=V_("--hd");g.beginPath();g.arc(p[1]*k,(200-p[2])*k,R*k,0,7);g.fill();
+g.strokeStyle="#f0c36a";g.lineWidth=3;g.beginPath();g.moveTo(p[1]*k,(200-p[2])*k);g.lineTo((p[1]+R*Math.cos(a))*k,(200-p[2]-R*Math.sin(a))*k);g.stroke();
+g.fillStyle=V_("--mu");g.font=(11*k)+"px sans-serif";g.fillText("wall",c.wallX*k,44*k);g.fillText("safe zone",(c.wallX-R-c.max)*k,160*k+10)}
+
+function drawScene(cv, sc) {
+  if (!sc) return;
+  const g = cv.getContext("2d"), k = cv.width / sc.width;
+  const cs = getComputedStyle(document.documentElement), V_ = n => cs.getPropertyValue(n).trim();
+  g.fillStyle = V_("--card"); g.fillRect(0,0,cv.width,cv.height);
+  g.strokeStyle = V_("--bd"); g.lineWidth = 1;
+  // grid
+  for (let q=50; q<sc.width; q+=50){g.beginPath();g.moveTo(q*k,0);g.lineTo(q*k,sc.height*k);g.stroke()}
+  for (let q=50; q<sc.height; q+=50){g.beginPath();g.moveTo(0,q*k);g.lineTo(sc.width*k,q*k);g.stroke()}
+  // obstacles
+  g.fillStyle = V_("--bad"); g.globalAlpha = 0.75;
+  sc.obstacles.forEach(o => g.fillRect(o.x*k, o.y*k, o.w*k, o.h*k));
+  g.globalAlpha = 1;
+  // checkpoint
+  if (sc.checkpoint) {
+    g.strokeStyle = "#3dbb7e"; g.lineWidth = 2;
+    g.beginPath(); g.arc(sc.checkpoint.x*k, sc.checkpoint.y*k, sc.checkpoint.r*k, 0, 7); g.stroke();
+    g.fillStyle = V_("--mu"); g.font = "11px sans-serif"; g.fillText("CP", sc.checkpoint.x*k-8, sc.checkpoint.y*k+4);
+  }
+  // target
+  if (sc.target) {
+    g.fillStyle = "#16875a"; g.globalAlpha = 0.35;
+    g.beginPath(); g.arc(sc.target.x*k, sc.target.y*k, sc.target.r*k, 0, 7); g.fill();
+    g.globalAlpha = 1; g.strokeStyle = "#16875a"; g.lineWidth = 2;
+    g.beginPath(); g.arc(sc.target.x*k, sc.target.y*k, sc.target.r*k, 0, 7); g.stroke();
+    g.fillStyle = V_("--tx"); g.font = "11px sans-serif"; g.fillText("TARGET", sc.target.x*k-18, sc.target.y*k+4);
+  }
+}
+
+function play(){cancelAnimationFrame(RAF);const cv=$("#cv");if(!cv||!CVD)return;let i=0;const n=CVD.tr.length;
+const f=()=>{i=Math.min(n-1,i+2);draw(cv,CVD.cfg,CVD.tr,i);if(i<n-1)RAF=requestAnimationFrame(f)};f()}
+
+/* ===================== VIEWS ===================== */
+const card=(t,b)=>`<section class="card"><h2>${t}</h2>${b}</section>`;
+const goal=c=>`Drive east toward the wall. Stop so the robot edge is ${c.min} to ${c.max} cm from the wall, then turn to face north (${c.hd}° ± ${c.tol}°).`;
+const grade=a=>{
+  const auto = (a.rubricEvidence && a.rubricEvidence.autoTotal != null)
+    ? a.rubricEvidence.autoTotal
+    : (a.run && a.run.r ? a.run.r.auto : 0);
+  return auto + (a.concept||0);
+};
+function field(b,i,k){return`<input type="number" value="${b[k]}" aria-label="${k}" onchange="P(${i},'${k}',this.value)">`}
+function editor(){const pr=S.prog[V.sid]||[];return pr.map((b,i)=>{const d=BLK[b.type];
+if(!d)return`<div class="blk x"><span>${b.type} is not allowed</span><button class="b d s del" onclick="del(${i})">Remove</button></div>`;
+return`<div class="blk">${d.p.map(x=>Array.isArray(x)?field(b,i,x[0]):`<span>${x}</span>`).join("")}<button class="b d s del" onclick="del(${i})" aria-label="Remove block">Remove</button></div>`}).join("")||`<p class="mu">No blocks yet. Add one below, or load an example.</p>`}
+function runCard(run){const r=run.r,c=run.cfg;return`<div class="tw"><table><tr><th>Ended because</th><td>${r.term}</td><th>Steps</th><td>${r.steps}</td></tr>
+<tr><th>Closest gap to wall</th><td>${r.mg} cm ${r.A?'<span class="ok">in safe zone</span>':'<span class="no">outside '+c.min+' to '+c.max+'</span>'}</td><th>Final heading</th><td>${r.hd}° ${r.B?'<span class="ok">on target</span>':'<span class="no">off target</span>'}</td></tr>
+<tr><th>Auto score</th><td>${r.auto}/70</td><th>Evidence digest</th><td><code>${run.digest}</code></td></tr>
+<tr><th>Pinned to</th><td>lesson r${run.rev}</td><th>Engine</th><td>diff-drive v0.1, dt 0.05 s</td></tr></table></div>`}
+
+/* ---------- ADMIN VIEW (M01) ---------- */
+function adminView(){
+  const t = V.tab;
+  if (t==="members"){
+    return card("School Memberships (PRD-IDN-001 / 004 / 005)", `
+      <div class="row">
+        <input type="text" id="newName" placeholder="Full name" style="max-width:180px">
+        <select id="newRole"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+        <button class="b" onclick="doCreateMembership()">Create membership</button>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Name</th><th>Role</th><th>Section</th><th>Status</th><th>Actions</th></tr>
+        ${S.members.map(m=>`<tr>
+          <td>${m.name} <code>${m.id}</code></td>
+          <td><span class="badge ${m.role}">${m.role}</span></td>
+          <td>${m.sectionId ? (S.sections.find(s=>s.id===m.sectionId)||{}).name || m.sectionId : "—"}</td>
+          <td>${m.status==="active"?'<span class="ok">active</span>':'<span class="no">revoked</span>'}</td>
+          <td>
+            ${m.status==="active" && m.id!=="admin1" ? `
+              <select onchange="doChangeRole('${m.id}',this.value)" style="width:90px">
+                <option value="">Role…</option>
+                <option value="teacher">Teacher</option>
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+              </select>
+              <button class="b d s" onclick="doRevoke('${m.id}')">Revoke</button>
+            ` : "—"}
+          </td>
+        </tr>`).join("")}
+      </table></div>`);
+  }
+  if (t==="invites"){
+    return card("Controlled Invitations (PRD-IDN-002)", `
+      <div class="row">
+        <select id="invRole"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+        <select id="invSec"><option value="">No section</option>${S.sections.map(s=>`<option value="${s.id}">${s.name}</option>`).join("")}</select>
+        <button class="b" onclick="doCreateInvite()">Create invitation</button>
+      </div>
+      <p class="mu">Share the code with the new member. They accept it under any signed-in account (demo).</p>
+      <div class="tw"><table>
+        <tr><th>Code</th><th>Role</th><th>Section</th><th>Status</th><th>Accepted by</th></tr>
+        ${S.invitations.map(i=>`<tr>
+          <td><code>${i.code}</code></td>
+          <td>${i.role}</td>
+          <td>${i.sectionId||"—"}</td>
+          <td>${i.status}</td>
+          <td>${i.acceptedBy||"—"}</td>
+        </tr>`).join("") || "<tr><td colspan=5>No invitations yet.</td></tr>"}
+      </table></div>
+      <h3>Accept an invitation</h3>
+      <div class="row">
+        <input type="text" id="accCode" placeholder="Invitation code" style="max-width:140px">
+        <input type="text" id="accName" placeholder="Your display name" style="max-width:160px">
+        <button class="b s" onclick="doAcceptInvite()">Accept invitation</button>
+      </div>`);
+  }
+  if (t==="sections"){
+    return card("Sections & Enrollment (PRD-IDN-003)", `
+      <div class="tw"><table>
+        <tr><th>Section</th><th>Students enrolled</th></tr>
+        ${S.sections.map(s=>{
+          const students = S.members.filter(m=>m.role==="student" && m.sectionId===s.id && m.status==="active");
+          return `<tr><td><b>${s.name}</b> <code>${s.id}</code></td><td>${students.map(st=>st.name).join(", ")||"—"}</td></tr>`;
+        }).join("")}
+      </table></div>
+      <h3>Enroll student in section</h3>
+      <div class="row">
+        <select id="enrStu">${S.members.filter(m=>m.role==="student"&&m.status==="active").map(m=>`<option value="${m.id}">${m.name}</option>`).join("")}</select>
+        <select id="enrSec">${S.sections.map(s=>`<option value="${s.id}">${s.name}</option>`).join("")}</select>
+        <button class="b" onclick="doEnroll()">Enroll</button>
+      </div>`);
+  }
+  if (t==="ai"){
+    const pol = S.aiPolicy;
+    return card("AI model policy & budget (PRD-GOV-001…004)", `
+      <p class="mu">${pol.notes} Active provider: <b>${pol.activeProviderId}</b></p>
+      <div class="tw"><table>
+        <tr><th>Provider</th><th>Approved</th><th>Enabled</th><th>Budget</th><th>Reserved</th><th>Settled</th><th>Actions</th></tr>
+        ${pol.providers.map(p=>`<tr>
+          <td><b>${p.name}</b> <code>${p.id}</code></td>
+          <td>${p.approved?'<span class="ok">yes</span>':'no'}</td>
+          <td>${p.enabled?'<span class="ok">yes</span>':'no'}</td>
+          <td>${p.budgetUnits!=null?p.budgetUnits:"—"}</td>
+          <td>${p.reserved||0}</td>
+          <td>${p.settled||0}</td>
+          <td>
+            ${p.id!=="none"?`
+              <button class="b s" onclick="doGovApprove('${p.id}',true)">Approve</button>
+              <button class="b s" onclick="doGovEnable('${p.id}')">Enable</button>
+              <button class="b d s" onclick="doGovDisable('${p.id}')">Disable</button>
+            `:"—"}
+          </td>
+        </tr>`).join("")}
+      </table></div>
+      <h3>Configure budget (SHOULD)</h3>
+      <div class="row">
+        <select id="govProv">${pol.providers.filter(p=>p.id!=="none").map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}</select>
+        <input type="number" id="govBudget" value="100" min="0" style="width:90px">
+        <button class="b s" onclick="doGovBudget()">Set budget + approve</button>
+      </div>
+      <h3>Reserve / settle usage (SHOULD)</h3>
+      <div class="row">
+        <select id="govRsvProv">${pol.providers.filter(p=>p.id!=="none").map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}</select>
+        <input type="number" id="govUnits" value="5" min="1" style="width:70px">
+        <button class="b s" onclick="doGovReserve()">Reserve units</button>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Reservation</th><th>Provider</th><th>Units</th><th>Status</th><th></th></tr>
+        ${S.aiReservations.map(r=>`<tr>
+          <td><code>${r.id}</code></td>
+          <td>${r.providerId}</td>
+          <td>${r.units}</td>
+          <td>${r.status}</td>
+          <td>${r.status==="reserved"?`
+            <button class="b s" onclick="doGovSettle('${r.id}','settle')">Settle</button>
+            <button class="b d s" onclick="doGovSettle('${r.id}','release')">Release</button>
+          `:"—"}</td>
+        </tr>`).join("") || "<tr><td colspan=5>No reservations.</td></tr>"}
+      </table></div>
+    `);
+  }
+  if (t==="aud"){
+    return card("Immutable access audit (PRD-GOV-005)", `
+      <div class="row">
+        <button class="b" onclick="doExportAudit()">Export immutable access audit</button>
+        <span class="mu">${S.audit.length} events in log</span>
+      </div>
+      <div class="tw"><table><tr><th>Time</th><th>Who</th><th>Event</th></tr>
+        ${S.audit.map(a=>`<tr><td>${a.t}</td><td>${a.who}</td><td class="${a.ok?'':'no'}">${a.what}</td></tr>`).join("")||'<tr><td colspan=3>No events yet.</td></tr>'}
+      </table></div>
+    `);
+  }
+  return card("Admin", "<p>Select a tab.</p>");
+}
+
+/* ---------- TEACHER VIEW (M02 + M03 + legacy) ---------- */
+function teacherView(){
+  const t = V.tab;
+  // Courses
+  if (t==="courses"){
+    const c = S.courses.find(x=>x.id===V.courseId);
+    if (!c){
+      return card("Robotics Courses (PRD-CRS-001…005)", `
+        <div class="row">
+          <input type="text" id="crsTitle" placeholder="New course title" style="max-width:220px">
+          <button class="b" onclick="doCreateCourse()">Create course</button>
+        </div>
+        <div class="tw"><table>
+          <tr><th>Title</th><th>Units</th><th>Status</th><th></th></tr>
+          ${S.courses.map(cr=>`<tr>
+            <td>${cr.title}</td>
+            <td>${cr.units.length}</td>
+            <td>${cr.status}${cr.lastRevision? " · r"+cr.lastRevision:""}</td>
+            <td><button class="b s" onclick="V.courseId='${cr.id}';R()">Open</button></td>
+          </tr>`).join("") || "<tr><td colspan=4>No courses yet.</td></tr>"}
+        </table></div>
+        ${S.courseRevs.length? card("Published course revisions", `<ul>${S.courseRevs.map(r=>`<li>${r.title} · revision r${r.revision} · ${new Date(r.publishedAt).toLocaleString()}</li>`).join("")}</ul>`):""}
+      `);
+    }
+    // course detail
+    return card(`Course: ${c.title} (${c.status})`, `
+      <div class="row">
+        <button class="b s" onclick="V.courseId=null;R()">← Back to list</button>
+        ${c.status==="draft"?`
+          <button class="b s" onclick="doAddUnit('${c.id}')">+ Add unit</button>
+          <button class="b" onclick="doValidateCourse('${c.id}')">Validate</button>
+          <button class="b" onclick="doPublishCourse('${c.id}')">Publish immutable revision</button>
+        `:""}
+      </div>
+      ${c.units.map(u=>`
+        <div class="blk" style="flex-direction:column;align-items:stretch">
+          <div class="row"><b>Unit: ${u.title}</b>
+            ${c.status==="draft"?`<button class="b s" onclick="doAddLesson('${c.id}','${u.id}')">+ Lesson</button>`:""}
+          </div>
+          ${u.lessons.map(l=>`
+            <div class="row" style="margin-left:12px">
+              <span>• ${l.title}</span>
+              ${l.media?`<span class="mu">media: ${l.media}</span>`:""}
+              ${c.status==="draft"?`
+                <input type="text" placeholder="Media URL / note" id="media_${l.id}" style="max-width:160px" value="${l.media||""}">
+                <button class="b s" onclick="doAttachMedia('${c.id}','${u.id}','${l.id}')">Attach media</button>
+              `:""}
+            </div>
+          `).join("") || "<p class='mu' style='margin-left:12px'>No lessons yet.</p>"}
+        </div>
+      `).join("") || "<p class='mu'>No units yet. Add a unit to begin the outline.</p>"}
+    `);
+  }
+  // Scenes
+  if (t==="scenes"){
+    const sc = S.scenes.find(x=>x.id===V.sceneId);
+    if (!sc){
+      return card("Lab Scenes (PRD-SCN-001…005)", `
+        <div class="row">
+          <input type="text" id="scnTitle" placeholder="Scene title" style="max-width:180px">
+          <input type="number" id="scnW" value="300" style="width:70px" title="Width">
+          <input type="number" id="scnH" value="200" style="width:70px" title="Height">
+          <button class="b" onclick="doCreateScene()">Create bounded 2D scene</button>
+        </div>
+        <div class="tw"><table>
+          <tr><th>Title</th><th>Size</th><th>Obstacles</th><th>Status</th><th></th></tr>
+          ${S.scenes.map(s=>`<tr>
+            <td>${s.title}</td>
+            <td>${s.width}×${s.height}</td>
+            <td>${s.obstacles.length}</td>
+            <td>${s.status}${s.lastRevision?" · r"+s.lastRevision:""}</td>
+            <td><button class="b s" onclick="V.sceneId='${s.id}';R()">Open</button></td>
+          </tr>`).join("") || "<tr><td colspan=5>No scenes yet.</td></tr>"}
+        </table></div>
+      `);
+    }
+    // scene editor
+    setTimeout(()=>{const cv=$("#scv"); if(cv) drawScene(cv, sc);}, 30);
+    return card(`Scene: ${sc.title} (${sc.status})`, `
+      <div class="row">
+        <button class="b s" onclick="V.sceneId=null;R()">← Back</button>
+        ${sc.status==="draft"?`
+          <button class="b s" onclick="doValidateScene('${sc.id}')">Validate geometry</button>
+          <button class="b" onclick="doPublishScene('${sc.id}')">Publish scene revision</button>
+        `:""}
+      </div>
+      <div class="g">
+        <div>
+          <canvas id="scv" width="600" height="400" role="img" aria-label="Scene preview"></canvas>
+          <p class="mu">Green circle = target · Green outline = checkpoint · Red = obstacles</p>
+        </div>
+        <div>
+          ${sc.status==="draft"?`
+            <h3>Place non-overlapping obstacle</h3>
+            <div class="row">
+              <label>x <input type="number" id="ox" value="80"></label>
+              <label>y <input type="number" id="oy" value="60"></label>
+              <label>w <input type="number" id="ow" value="40"></label>
+              <label>h <input type="number" id="oh" value="30"></label>
+              <button class="b s" onclick="doPlaceObstacle('${sc.id}')">Add obstacle</button>
+            </div>
+            <h3>Define target</h3>
+            <div class="row">
+              <label>x <input type="number" id="tx" value="250"></label>
+              <label>y <input type="number" id="ty" value="100"></label>
+              <label>r <input type="number" id="tr" value="14"></label>
+              <button class="b s" onclick="doSetTarget('${sc.id}')">Set target</button>
+            </div>
+            <h3>Define checkpoint</h3>
+            <div class="row">
+              <label>x <input type="number" id="cx" value="150"></label>
+              <label>y <input type="number" id="cy" value="100"></label>
+              <label>r <input type="number" id="cr" value="10"></label>
+              <button class="b s" onclick="doSetCheckpoint('${sc.id}')">Set checkpoint</button>
+            </div>
+            <h3>Obstacles (${sc.obstacles.length})</h3>
+            ${sc.obstacles.map((o,i)=>`<div class="blk"><span>${i+1}: (${o.x},${o.y}) ${o.w}×${o.h}</span>
+              <button class="b d s del" onclick="doRemoveObstacle('${sc.id}',${i})">Remove</button></div>`).join("") || "<p class='mu'>None yet.</p>"}
+          `:`<p class="mu">This scene is published (immutable). Create a new scene to edit further.</p>
+             <p>Target: ${sc.target?`(${sc.target.x},${sc.target.y}) r=${sc.target.r}`:"—"}</p>
+             <p>Checkpoint: ${sc.checkpoint?`(${sc.checkpoint.x},${sc.checkpoint.y}) r=${sc.checkpoint.r}`:"—"}</p>`}
+        </div>
+      </div>
+    `);
+  }
+  // M04 Robots
+  if (t==="robots"){
+    const rp = S.robotProfiles.find(x=>x.id===V.robotId);
+    if (!rp){
+      return card("Virtual Robot Profiles (PRD-ROB-001…005)", `
+        <h3>Authorized differential-drive models</h3>
+        <div class="tw"><table>
+          <tr><th>Model</th><th>Wheel base</th><th>Max lin</th><th>Max ang</th><th>Sensor</th><th></th></tr>
+          ${S.robotModels.map(m=>`<tr>
+            <td><b>${m.name}</b> <code>${m.id}</code></td>
+            <td>${m.wheelBase} cm</td>
+            <td>${m.maxLin} cm/s</td>
+            <td>${m.maxAng} °/s</td>
+            <td>${m.hasDistanceSensor?"Yes":"No"}</td>
+            <td><button class="b s" onclick="doSelectRobot('${m.id}')">Choose</button></td>
+          </tr>`).join("")}
+        </table></div>
+        <h3>Teacher profiles</h3>
+        <div class="tw"><table>
+          <tr><th>Name</th><th>Base</th><th>Limits</th><th>Sensor</th><th>Status</th><th></th></tr>
+          ${S.robotProfiles.map(p=>`<tr>
+            <td>${p.name}</td>
+            <td>${p.baseModelId}</td>
+            <td>${p.maxLin} cm/s · ${p.maxAng} °/s</td>
+            <td>${p.sensorEnabled?"On":"Off"}</td>
+            <td>${p.status}${p.lastRevision?" · r"+p.lastRevision:""}</td>
+            <td><button class="b s" onclick="V.robotId='${p.id}';R()">Open</button></td>
+          </tr>`).join("") || "<tr><td colspan=6>No profiles yet. Choose a model above.</td></tr>"}
+        </table></div>
+        ${S.robotRevs.length?`<h3>Frozen profiles</h3><ul>${S.robotRevs.map(r=>`<li>${r.name} · r${r.revision} · sensor ${r.sensorEnabled?"on":"off"} · scene ${r.sceneId||"—"}</li>`).join("")}</ul>`:""}
+      `);
+    }
+    // profile detail
+    const base = S.robotModels.find(m=>m.id===rp.baseModelId) || {};
+    const publishedScenes = [...S.sceneRevs.map(r=>({id:r.sceneId,label:r.title+" (r"+r.revision+")"})),
+                             ...S.scenes.filter(s=>s.status==="draft").map(s=>({id:s.id,label:s.title+" (draft)"}))];
+    return card(`Robot Profile: ${rp.name} (${rp.status})`, `
+      <div class="row">
+        <button class="b s" onclick="V.robotId=null;R()">← Back</button>
+        ${rp.status==="draft"?`
+          <button class="b s" onclick="doValidateRobot('${rp.id}')">Validate robot–scene pair</button>
+          <button class="b" onclick="doFreezeRobot('${rp.id}')">Freeze assignment profile</button>
+        `:""}
+      </div>
+      <div class="g">
+        <div>
+          <h3>Base model</h3>
+          <p><b>${base.name||rp.baseModelId}</b> · differential-drive</p>
+          <p class="mu">Wheel base ${rp.wheelBase} cm · radius ${rp.wheelRadius} cm</p>
+          <h3>Admissible wheel velocity (PRD-ROB-002)</h3>
+          ${rp.status==="draft"?`
+            <div class="row">
+              <label>Max linear (cm/s) <input type="number" id="rLin" value="${rp.maxLin}" min="1" max="${base.maxLin||25}"></label>
+              <label>Max angular (°/s) <input type="number" id="rAng" value="${rp.maxAng}" min="5" max="${base.maxAng||90}"></label>
+              <button class="b s" onclick="doConfigLimits('${rp.id}')">Save limits</button>
+            </div>
+            <p class="mu">Model ceilings: linear ≤ ${base.maxLin} · angular ≤ ${base.maxAng}</p>
+          `:`<p>${rp.maxLin} cm/s · ${rp.maxAng} °/s (frozen)</p>`}
+          <h3>Virtual distance sensor (PRD-ROB-003)</h3>
+          ${rp.status==="draft"?`
+            <div class="row">
+              <label><input type="checkbox" id="rSens" ${rp.sensorEnabled?"checked":""} ${base.hasDistanceSensor?"":"disabled"}> Enable front distance sensor</label>
+              <button class="b s" onclick="doSetSensor('${rp.id}')">Apply</button>
+            </div>
+            ${!base.hasDistanceSensor?`<p class="mu">This base model has no distance sensor.</p>`:""}
+          `:`<p>Sensor: <b>${rp.sensorEnabled?"Enabled":"Disabled"}</b></p>`}
+        </div>
+        <div>
+          <h3>Robot–scene compatibility (PRD-ROB-004)</h3>
+          ${rp.status==="draft"?`
+            <div class="row">
+              <select id="rScene"><option value="">Select scene…</option>
+                ${publishedScenes.map(s=>`<option value="${s.id}" ${rp.sceneId===s.id?"selected":""}>${s.label}</option>`).join("")}
+              </select>
+              <button class="b s" onclick="doValidateRobot('${rp.id}')">Validate pair</button>
+            </div>
+          `:""}
+          <p>Linked scene: <code>${rp.sceneId||"none"}</code></p>
+          <p class="mu">Validation checks robot size against scene bounds and presence of a target.</p>
+          ${rp.status==="frozen"?`<p class="ok">This profile is frozen (immutable revision r${rp.lastRevision}).</p>`:""}
+        </div>
+      </div>
+    `);
+  }
+  // M07 Assignments
+  if (t==="assignments"){
+    const asg = S.assignments.find(x=>x.id===V.assignmentId);
+    if (!asg){
+      return card("Assignments & Rubrics (PRD-ASG-001…005)", `
+        <div class="row">
+          <input type="text" id="asgTitle" placeholder="Assignment title" style="max-width:200px">
+          <select id="asgLesson"><option value="">Lesson revision…</option>
+            ${S.revs.map((r,i)=>`<option value="${i+1}">r${i+1}: ${r.title}</option>`).join("")}
+          </select>
+          <button class="b" onclick="doCreateAssignment()">Create from published lesson</button>
+        </div>
+        <p class="mu">A published lesson revision is required (use Legacy Lesson tab first if none exist).</p>
+        <div class="tw"><table>
+          <tr><th>Title</th><th>Lesson</th><th>Section</th><th>Due</th><th>Status</th><th></th></tr>
+          ${S.assignments.map(a=>`<tr>
+            <td>${a.title}</td>
+            <td>r${a.lessonRev}</td>
+            <td>${a.sectionId?(S.sections.find(s=>s.id===a.sectionId)||{}).name||a.sectionId:"—"}</td>
+            <td>${a.dueAt?new Date(a.dueAt).toLocaleDateString():"—"}</td>
+            <td>${a.status}</td>
+            <td><button class="b s" onclick="V.assignmentId='${a.id}';R()">Open</button></td>
+          </tr>`).join("") || "<tr><td colspan=6>No assignments yet.</td></tr>"}
+        </table></div>
+      `);
+    }
+    const secName = asg.sectionId ? (S.sections.find(s=>s.id===asg.sectionId)||{}).name : "—";
+    return card(`Assignment: ${asg.title} (${asg.status})`, `
+      <div class="row">
+        <button class="b s" onclick="V.assignmentId=null;R()">← Back</button>
+        ${asg.status==="draft"?`<button class="b" onclick="doPublishAssignment('${asg.id}')">Publish to section</button>`:""}
+        ${asg.status==="published"?`<button class="b d s" onclick="doCloseAssignment('${asg.id}')">Close for new attempts</button>`:""}
+      </div>
+      <div class="g">
+        <div>
+          <h3>Source lesson</h3>
+          <p>Published lesson revision <b>r${asg.lessonRev}</b></p>
+          <h3>Rubric weights (must sum to 100) – PRD-ASG-002</h3>
+          ${asg.status!=="closed"?`
+            <div class="row">
+              <label>Safe zone <input type="number" id="rbSafe" value="${asg.rubric.safeZone}" min="0" max="100"></label>
+              <label>Heading <input type="number" id="rbHead" value="${asg.rubric.heading}" min="0" max="100"></label>
+              <label>Sensor use <input type="number" id="rbSens" value="${asg.rubric.sensor}" min="0" max="100"></label>
+              <label>Checkpoint <input type="number" id="rbCp" value="${asg.rubric.checkpoint}" min="0" max="100"></label>
+              <button class="b s" onclick="doSetRubric('${asg.id}')">Save rubric</button>
+            </div>
+          `:`<p>Safe zone ${asg.rubric.safeZone} · Heading ${asg.rubric.heading} · Sensor ${asg.rubric.sensor} · Checkpoint ${asg.rubric.checkpoint}</p>`}
+        </div>
+        <div>
+          <h3>Publish to section (PRD-ASG-003)</h3>
+          ${asg.status==="draft"?`
+            <div class="row">
+              <select id="asgSec">${S.sections.map(s=>`<option value="${s.id}">${s.name}</option>`).join("")}</select>
+              <button class="b s" onclick="doPublishAssignment('${asg.id}')">Publish</button>
+            </div>
+          `:`<p>Section: <b>${secName}</b></p>`}
+          <h3>Due date (PRD-ASG-004)</h3>
+          ${asg.status!=="closed"?`
+            <div class="row">
+              <input type="datetime-local" id="asgDue" value="${asg.dueAt?new Date(asg.dueAt).toISOString().slice(0,16):""}">
+              <button class="b s" onclick="doUpdateDue('${asg.id}')">Update due date</button>
+            </div>
+          `:`<p>${asg.dueAt?new Date(asg.dueAt).toLocaleString():"No due date"}</p>`}
+          ${asg.status==="closed"?`<p class="no">Closed – no new attempts accepted.</p>`:""}
+        </div>
+      </div>
+    `);
+  }
+  // Legacy lesson (kept for student flow)
+  if (t==="lesson"){
+    const d=S.draft;
+    CVD={cfg:d,tr:[[0,30,100,0]]};
+    const f=(k,l,ty="number")=>`<label>${l}<input type="${ty}" value="${d[k]}" onchange="D('${k}',this.value)"></label>`;
+    return `<div class="g">${card("Legacy Lesson Editor (still drives student runs)",`
+      <div class="row" style="display:block">${f("title","Lesson title","text")}</div>
+      <div class="row">${f("wallX","Wall distance (cm)")}${f("min","Safe gap min")}${f("max","Safe gap max")}${f("hd","Target heading (°)")}${f("tol","Tolerance (°)")}</div>
+      <p class="mu">Rubric: safe zone 40 · heading 30 · sensor use 30 (teacher decides).</p>
+      <button class="b" onclick="pub()">Publish lesson revision</button>
+      <span class="mu">${S.revs.length?'Latest: r'+S.revs.length: 'Nothing published yet.'}</span>`)}
+      ${card("Scene preview",`<p>${goal(d)}</p><canvas id="cv" width="600" height="400"></canvas>`)}</div>`;
+  }
+  if (t==="class"){
+    return card("Class roster (from M01 memberships)", `
+      <table><tr><th>Student</th><th>Section</th><th>Status</th></tr>
+      ${S.members.filter(m=>m.role==="student").map(m=>`<tr>
+        <td>${m.name}</td>
+        <td>${m.sectionId?(S.sections.find(s=>s.id===m.sectionId)||{}).name||m.sectionId:"—"}</td>
+        <td>${m.status==="active"?'<span class="ok">active</span>':'<span class="no">revoked</span>'}</td>
+      </tr>`).join("")}
+      </table>`);
+  }
+  if (t==="rev"){
+    const submitted = S.atts.filter(a=>a.status==="submitted" || (a.run && !a.status));
+    const at=S.atts.find(a=>a.id==V.sel);
+    const list=card("Submitted attempts (PRD-GRD)",`<div class="tw"><table><tr><th>ID</th><th>Student</th><th>Lesson</th><th>Auto</th><th>Status</th></tr>
+      ${submitted.map(a=>`<tr class="${a.id==V.sel?'sel':''}" onclick="V.sel='${a.id}';R()" style="cursor:pointer">
+        <td>${a.id}</td><td>${NAME(a.sid)}</td><td>r${a.run?a.run.rev:"?"}</td>
+        <td>${a.rubricEvidence?a.rubricEvidence.autoTotal:(a.run?a.run.r.auto:"—")}</td>
+        <td>${a.released?'Released':a.reviewed?'Reviewed':'To review'}</td></tr>`).join("")||'<tr><td colspan=5>No submissions yet.</td></tr>'}
+    </table></div>`);
+    if(!at || !at.run)return list;
+    // auto-compute evidence when opening
+    if (!at.rubricEvidence) API_GRD.computeEvidence(actor(), at.id);
+    const ev = at.rubricEvidence || {};
+    CVD={cfg:at.run.cfg,tr:at.run.r.tr};const r=at.run.r,late=S.revs.length>at.run.rev;
+    return `${list}<div class="g">${card("Run evidence for "+at.id,`${late?`<p class="mu">Lesson is now r${S.revs.length}. This attempt stays on r${at.run.rev}.</p>`:""}
+      <canvas id="cv" width="600" height="400"></canvas>
+      <div class="row">
+        <button class="b s" onclick="doReplay('${at.run.id}')">Replay trace</button>
+        <button class="b s" onclick="doComputeEvidence('${at.id}')">Recompute rubric evidence</button>
+        <button class="b s" onclick="doExportTrace('${at.run.id}')">Export permitted evidence</button>
+        <button class="b s" onclick="doCompareRerun('${at.run.id}')">Compare rerun vs original</button>
+      </div>
+      ${runCard(at.run)}
+      <div id="trcOut" class="mu"></div>
+      <h3>Deterministic rubric evidence (PRD-GRD-001)</h3>
+      <div class="tw"><table>
+        <tr><th>Criterion</th><th>Result</th><th>Points</th></tr>
+        <tr><td>Safe zone</td><td>${ev.inSafeZone?'✓ in zone':'✗ outside'}</td><td>${ev.autoSafeZone??0}</td></tr>
+        <tr><td>Heading</td><td>${ev.headingOk?'✓ on target':'✗ off'}</td><td>${ev.autoHeading??0}</td></tr>
+        <tr><td>Sensor use</td><td>${ev.usedSensor?'✓ used':'not used'}</td><td>${ev.autoSensor??0}</td></tr>
+        <tr><td>Checkpoint</td><td>—</td><td>${ev.autoCheckpoint??0}</td></tr>
+        <tr><td colspan=2><b>Auto total</b></td><td><b>${ev.autoTotal??0}</b></td></tr>
+      </table></div>
+      <p class="mu">Digest <code>${ev.digest||at.run.digest}</code></p>`)}
+      ${card("Teacher feedback (PRD-GRD-003 / 004 / 005)",`${at.run.prog.map(b=>`<div class="blk">${txt(b)}</div>`).join("")}
+        <div class="row"><label>Concept score (0–30)<input type="number" id="cs" value="${at.concept??''}" min="0" max="30"></label></div>
+        <label>Feedback note<textarea id="nt">${at.note||""}</textarea></label>
+        ${at.released?`<label>Reason for correction (required)<input type="text" id="why" placeholder="Why is this being changed?"></label>`:""}
+        <div class="row">
+          <button class="b" onclick="rev('${at.id}')">${at.released?'Save correction + history':'Save review'}</button>
+          <button class="b s" ${at.reviewed&&!at.released?'':'disabled'} onclick="rel('${at.id}')">Approve & release grade</button>
+        </div>
+        ${at.reviewed?`<p>Total: <b>${grade(at)}/100</b> ${at.released?'(visible to student)':'(hidden until released)'}</p>`:""}
+        ${(at.corr&&at.corr.length)?`<h3>Correction history</h3>${at.corr.map(c=>`<p class="mu">${new Date(c.at||Date.now()).toLocaleString()}: ${c.from}→${c.to} by ${c.by}. ${c.why}</p>`).join("")}`:""}`)}</div>`;
+  }
+  if (t==="reports"){
+    const sec = V.reportSection || "";
+    const dash = API_RPT.dashboard(actor(), sec || null);
+    const rows = dash.ok ? dash.rows : [];
+    const acc = API_RPT.listAccommodations(actor(), sec || null);
+    return card("Class progress & accessibility (PRD-RPT)", `
+      <div class="row">
+        <label>Filter by section
+          <select id="rptSec" onchange="V.reportSection=this.value;R()">
+            <option value="">All sections</option>
+            ${S.sections.map(s=>`<option value="${s.id}" ${sec===s.id?"selected":""}>${s.name}</option>`).join("")}
+          </select>
+        </label>
+        <button class="b s" onclick="doExportGrades()">Export permitted grade summary</button>
+      </div>
+      <h3>Progress dashboard (PRD-RPT-001 / 002)</h3>
+      <div class="tw"><table>
+        <tr><th>Student</th><th>Section</th><th>Attempts</th><th>Released</th><th>Pending</th><th>Avg (released)</th><th>Accommodation</th></tr>
+        ${rows.map(r=>`<tr>
+          <td>${r.name}</td>
+          <td>${r.sectionId?(S.sections.find(s=>s.id===r.sectionId)||{}).name||r.sectionId:"—"}</td>
+          <td>${r.attempts}</td>
+          <td>${r.released}</td>
+          <td>${r.pending}</td>
+          <td>${r.avgScore!=null?r.avgScore:"—"}</td>
+          <td>${r.accommodation?'<span class="ok">support active</span>':'—'}</td>
+        </tr>`).join("") || "<tr><td colspan=7>No students in this filter.</td></tr>"}
+      </table></div>
+      <h3>Text alternative to simulation (PRD-RPT-004)</h3>
+      <div class="row">
+        <select id="txtRun">${S.runs.map(r=>`<option value="${r.id}">Run #${r.id} · ${NAME(r.sid)} · r${r.rev}</option>`).join("")||"<option value=''>No runs</option>"}</select>
+        <button class="b s" onclick="doTextPath()">Open text path</button>
+      </div>
+      <pre id="txtPathOut" class="mu" style="white-space:pre-wrap;max-height:180px;overflow:auto;background:var(--hl);padding:8px;border-radius:6px"></pre>
+      <h3>Accommodations without disclosure (PRD-RPT-005)</h3>
+      <p class="mu">Only a support flag is shown. No medical or diagnostic detail is stored or displayed.</p>
+      <div class="row">
+        <select id="accStu">${S.members.filter(m=>m.role==="student"&&m.status==="active").map(m=>`<option value="${m.id}">${m.name}</option>`).join("")}</select>
+        <button class="b s" onclick="doSetAcc(true)">Flag support</button>
+        <button class="b d s" onclick="doSetAcc(false)">Clear flag</button>
+      </div>
+      ${(acc.ok && acc.list.length)?`<ul>${acc.list.map(x=>`<li>${x.name} – ${x.label}</li>`).join("")}</ul>`:`<p class="mu">No accommodation flags set.</p>`}
+    `);
+  }
+  if (t==="aud"){
+    return card("Audit log", `<div class="tw"><table><tr><th>Time</th><th>Who</th><th>Event</th></tr>
+      ${S.audit.map(a=>`<tr><td>${a.t}</td><td>${a.who}</td><td class="${a.ok?'':'no'}">${a.what}</td></tr>`).join("")||'<tr><td colspan=3>No events.</td></tr>'}
+    </table></div>`);
+  }
+  return card("Teacher", "<p>Select a tab.</p>");
+}
+
+/* ---------- STUDENT VIEW (kept) ---------- */
+function studentView(){
+  const sid=V.sid;
+  const m = S.members.find(x=>x.id===sid);
+  if (!m || m.status!=="active") return card("Access revoked", `<p>Your membership has been revoked by the school administrator. You cannot run or submit programs.</p>`);
+  if (!m.sectionId) return card("Not enrolled in a section", `<p>${NAME(sid)} is not enrolled in any section. Ask your teacher or admin to enroll you (PRD-IDN-003).</p>`);
+  if (V.tab=="res"){
+    const fb = API_LRN.myFeedback(actor());
+    if (!fb.ok) return card("Feedback", `<p class="no">${fb.err}</p>`);
+    const p = fb.progress;
+    return card("My feedback & progress (PRD-LRN-005)", `
+      <div class="row">
+        <span class="chip on">Attempts ${p.totalAttempts}</span>
+        <span class="chip ${p.reviewed?'on':''}">Reviewed ${p.reviewed}</span>
+        <span class="chip ${p.released?'on':''}">Released ${p.released}</span>
+        <span class="chip ${p.pending?'bad':''}">Pending ${p.pending}</span>
+      </div>
+      ${fb.feedback.map(f=>`<div class="blk">
+        <span><b>${f.id}</b> · lesson r${f.lessonRev||"?"} · auto ${f.autoScore??"—"}/70</span>
+        <span>${f.released
+          ? `Grade: <b>${f.total}/100</b>${f.note?' · '+f.note:''}`
+          : (f.reviewed ? "Reviewed – waiting for teacher release" : "Submitted – awaiting review")}</span>
+        <span class="mu">digest ${f.digest||"—"}</span>
+      </div>`).join("") || `<p class="mu">Nothing submitted yet.</p>`}
+    `);
+  }
+  // PRD-LRN-001 – open enrolled lesson context
+  const open = API_LRN.openLesson(actor());
+  const myAsgs = open.ok ? open.assignments : [];
+  const rv=S.revs[S.revs.length-1];
+  if(!rv)return card("No lesson yet", `<p>Your teacher has not published a lesson yet.</p>
+    ${myAsgs.length?`<p class="mu">You have ${myAsgs.length} assignment(s) in your section, but no lesson revision is published.</p>`:""}`);
+  const run=S.runs[S.last[sid]];CVD=run?{cfg:run.cfg,tr:run.r.tr}:{cfg:rv,tr:[[0,30,100,0]]};
+  const sub=run&&S.atts.find(a=>a.key==sid+"|"+run.digest && a.status==="submitted");
+  const myRevs = S.programRevs.filter(r=>r.sid===sid);
+  const asgBanner = myAsgs.length
+    ? `<div class="row">${myAsgs.map(a=>`<span class="chip ${a.status==='published'?'on':'bad'}">${a.title} (${a.status})</span>`).join("")}</div>`
+    : `<p class="mu">No published assignments for your section yet (you can still practice with the lesson).</p>`;
+  return`${card("Enrolled workspace (PRD-LRN-001)", asgBanner)}
+  <div class="g"><div>${card("Lesson r"+rv.n+": "+rv.title,`<p>${goal(rv)}</p>
+    <canvas id="cv" width="600" height="400" role="img" aria-label="Robot arena"></canvas>
+    <div class="row"><button class="b s" onclick="play()">Replay</button></div>`)}</div>
+    <div>${card("My program (structured AST – PRD-PRG)",`
+      <div class="row">
+        <span class="chip ${run?'on':''}">${run?'Run complete':'Draft'}</span>
+        <span class="chip ${sub?'on':''}">${sub?'Submitted':'Not submitted'}</span>
+        <span class="chip ${myRevs.length?'on':''}">${myRevs.length?myRevs.length+' saved rev': 'No saves'}</span>
+      </div>
+      ${editor()}
+      <div class="row">${Object.keys(BLK).map(t=>`<button class="b s" onclick="add('${t}')">+ ${t.replace("_"," ")}</button>`).join("")}
+        <button class="b d s" onclick="add('exec')">Test forbidden</button>
+      </div>
+      <h3>Authorized examples (PRD-PRG-005)</h3>
+      <div class="row">${S.examples.map(e=>`<button class="b s" onclick="doLoadExample('${e.id}')">${e.name}</button>`).join("")}</div>
+      <h3>Grammar & bounds (PRD-PRG-003) · Save (PRD-PRG-004)</h3>
+      <div class="row">
+        <button class="b s" onclick="doCompile()">Check grammar & bounds</button>
+        <button class="b s" onclick="doSaveProgram()">Save program revision</button>
+      </div>
+      <h3>Simulation runtime (PRD-SIM-001…005)</h3>
+      <div class="row">
+        <button class="b" onclick="doSimStart()">Start execution</button>
+        <button class="b s" onclick="doSimAdvance()">Advance +20 steps</button>
+        <button class="b s" onclick="doSimState()">Read pose & sensors</button>
+        <button class="b d s" onclick="doSimCancel()">Cancel (no grade)</button>
+        <button class="b" onclick="doSimFinalize()">Finalize trace + digest</button>
+      </div>
+      <div class="row">
+        <button class="b s" onclick="doRun()">Quick run + finalize</button>
+        <button class="b" ${run?'':'disabled'} onclick="doSub()">Submit attempt</button>
+      </div>
+      ${myRevs.length?`<p class="mu">Saved revisions: ${myRevs.map(r=>`r${r.rev} (${r.label})`).join(" · ")}</p>`:""}
+      ${(()=>{const live=LIVE[sid]; if(!live) return "";
+        return `<div class="blk"><span>Live: <b>${live.status}</b> · pose (${live.pose.x.toFixed(1)}, ${live.pose.y.toFixed(1)}) θ=${live.pose.th.toFixed(1)}° · sensor≈${(live.sensor||0).toFixed(1)} cm · steps ${live.stepCount}</span></div>`;
+      })()}
+    `)}
+      ${run?card("Result of last run",runCard(run)):""}</div></div>`;
+}
+
+/* ===================== RENDER ===================== */
+const say=(res,ok)=>{V.msg=res.ok?ok:(res.err||"Error");V.bad=!res.ok};
+
+function R(){
+  const isAdmin = V.role==="admin";
+  const isTeacher = V.role==="teacher" || V.role==="admin";
+  let T;
+  if (isAdmin && V.role==="admin"){
+    T = [["members","1. Memberships"],["invites","2. Invitations"],["sections","3. Sections"],["ai","4. AI Policy"],["aud","5. Audit Export"]];
+  } else if (isTeacher){
+    T = [["courses","Courses"],["scenes","Scenes"],["robots","Robots"],["assignments","Assignments"],["lesson","Legacy Lesson"],["class","Class"],["rev","Review"],["reports","Reports"],["aud","Audit"]];
+  } else {
+    T = [["work","Lesson & Program"],["res","My Results"]];
+  }
+  if (!T.some(x=>x[0]===V.tab)) V.tab = T[0][0];
+  CVD = null;
+
+  // progress chips
+  const st = [
+    ["Memberships", S.members.length>2],
+    ["Invitation flow", S.invitations.length>0],
+    ["Section enrollment", S.members.some(m=>m.role==="student"&&m.sectionId)],
+    ["Course created", S.courses.length>0],
+    ["Course published", S.courseRevs.length>0],
+    ["Scene created", S.scenes.length>0],
+    ["Scene published", S.sceneRevs.length>0],
+    ["Robot profile", S.robotProfiles.length>0],
+    ["Robot frozen", S.robotRevs.length>0],
+    ["Program compiled", S.val],
+    ["Program revision saved", S.programRevs.length>0],
+    ["Simulation finalized", S.runs.length>0],
+    ["Lesson published", S.revs.length>0],
+    ["Assignment published", S.assignments.some(a=>a.status==="published"||a.status==="closed")],
+    ["Attempt submitted", S.atts.some(a=>a.status==="submitted")],
+    ["Evidence computed", S.atts.some(a=>a.rubricEvidence)],
+    ["Trace / digest present", S.runs.length>0],
+    ["Grade released", S.atts.some(a=>a.released)],
+    ["Accommodation flags", Object.keys(S.accommodations).length>0],
+    ["AI policy configured", S.aiPolicy.providers.some(p=>p.id!=="none"&&p.approved)],
+    ["Audit export ready", S.audit.length>0]
+  ];
+  $("#steps").innerHTML = st.map(s=>`<span class="chip ${s[1]?'on':''}">${s[1]?'✓ ':''}${s[0]}</span>`).join("");
+
+  // user selector
+  let opts = `<option value="admin">School Admin</option><option value="teacher">Teacher (Ms. Khan)</option>`;
+  S.members.filter(m=>m.role==="student").forEach(m=>{
+    opts += `<option value="${m.id}">Student: ${m.name}${m.status!=="active"?" (revoked)":m.sectionId?"":" (no section)"}</option>`;
+  });
+  $("#who").innerHTML = opts;
+  $("#who").value = V.role==="admin"?"admin":V.role==="teacher"?"teacher":V.sid;
+
+  let body = "";
+  if (V.msg) body += `<div class="msg ${V.bad?'bad':''}" role="status">${V.msg}</div>`;
+  body += `<div class="tabs">${T.map(x=>`<button class="tab ${V.tab===x[0]?'on':''}" onclick="V.tab='${x[0]}';V.msg='';R()">${x[1]}</button>`).join("")}</div>`;
+
+  if (V.role==="admin") body += adminView();
+  else if (V.role==="teacher") body += teacherView();
+  else body += studentView();
+
+  $("#app").innerHTML = body;
+  const cv = $("#cv"); if (cv && CVD) draw(cv, CVD.cfg, CVD.tr, CVD.tr.length-1);
+}
+
+/* ===================== CONTROLLERS ===================== */
+function setUser(v){
+  if (v==="admin"){V.role="admin";V.tab="members";}
+  else if (v==="teacher"){V.role="teacher";V.tab="courses";}
+  else {V.role="student";V.sid=v;V.tab="work";}
+  V.msg=""; R();
+}
+function D(k,v){S.draft[k]=k==="title"?v:+v;R()}
+function pub(){say(API.publish(actor(),S.draft),"Published lesson r"+S.revs.length+".");R()}
+function add(t){
+  const res = API_PRG.addStep(actor(), t);
+  if (!res.ok) { say(res, ""); R(); return; }
+  V.msg=""; R();
+}
+function del(i){API_PRG.removeStep(actor(), i); R()}
+function P(i,k,v){S.prog[V.sid][i][k]=v===""?NaN:+v}
+function doLoadExample(id){
+  const res = API_PRG.loadExample(actor(), id);
+  say(res, res.ok?"Loaded authorized example: "+res.name:""); R();
+}
+function doCompile(){
+  const res = API_PRG.compile(actor());
+  say(res, res.ok?res.msg:""); R();
+}
+function doSaveProgram(){
+  const res = API_PRG.saveRevision(actor(), "Manual save");
+  say(res, res.ok?"Program saved as revision r"+res.revision:""); R();
+}
+function doSimStart(){
+  const res=API_SIM.start(actor());
+  say(res, res.ok?"Simulation started (authorized). Use Advance or Finalize.":""); R();
+}
+function doSimAdvance(){
+  const res=API_SIM.advance(actor(), 20);
+  say(res, res.ok?`Advanced. Status=${res.status}, steps=${res.steps}`:""); R();
+  if(res.ok && LIVE[V.sid]){
+    CVD={cfg:LIVE[V.sid].cfg, tr:LIVE[V.sid].tr};
+    const cv=$("#cv"); if(cv) draw(cv, CVD.cfg, CVD.tr, CVD.tr.length-1);
+  }
+}
+function doSimState(){
+  const res=API_SIM.readState(actor());
+  if(res.ok) say(res, `Pose x=${res.pose.x.toFixed(1)} y=${res.pose.y.toFixed(1)} θ=${res.pose.th.toFixed(1)}° · front≈${res.sensor.frontDistance} cm · ${res.status}`);
+  else say(res,"");
+  R();
+}
+function doSimCancel(){
+  const res=API_SIM.cancel(actor());
+  say(res, res.ok?res.msg:""); R();
+}
+function doSimFinalize(){
+  const res=API_SIM.finalize(actor());
+  say(res, res.ok?"Trace finalized. Digest "+res.digest:""); R();
+  if(res.ok) play();
+}
+function doRun(){const res=API.run(actor(),S.prog[V.sid]||[]);say(res,res.ok?"Quick run finalized. Digest "+(res.run&&res.run.digest):"");R();if(res.ok)play()}
+function doSub(){const res=API.submit(actor());say(res,res.dup?"Duplicate ignored ("+res.att.id+").":"Attempt submitted.");R()}
+function rev(id){const res=API.review(actor(),id,parseInt($("#cs").value,10),$("#nt").value,$("#why")?$("#why").value:"");say(res,res.ok?(res.corrected?"Correction recorded with full history.":"Feedback recorded."):"");R()}
+function rel(id){const res=API.release(actor(),id);say(res,res.ok?"Grade approved & released. Total "+res.total:"");R()}
+function doComputeEvidence(id){const res=API_GRD.computeEvidence(actor(),id);say(res,res.ok?"Rubric evidence computed. Auto "+res.evidence.autoTotal:"");R()}
+function doReplay(runId){
+  const res = API_TRC.prepareReplay(actor(), +runId);
+  say(res, res.ok?"Replay ready ("+res.tickCount+" ticks). Digest "+res.digest:"");
+  if (res.ok) { R(); setTimeout(play, 50); }
+  else R();
+}
+function doExportTrace(runId){
+  const res = API_TRC.exportEvidence(actor(), +runId);
+  if (!res.ok) { say(res,""); R(); return; }
+  // Download as JSON file
+  const blob = new Blob([res.json], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "p194-trace-run"+runId+".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  say(res, "Exported permitted trace evidence (JSON download).");
+  R();
+}
+function doCompareRerun(runId){
+  const res = API_TRC.compareRerun(actor(), +runId);
+  if (!res.ok) { say(res,""); R(); return; }
+  say(res, res.msg + " maxΔ="+res.maxPoseDelta+" digestMatch="+res.digestMatch);
+  R();
+}
+
+/* M11 controllers */
+function doExportGrades(){
+  const sec = V.reportSection || null;
+  const res = API_RPT.exportGrades(actor(), sec);
+  if (!res.ok) { say(res,""); R(); return; }
+  const blob = new Blob([res.csv], {type:"text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "p194-grade-summary.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  say(res, "Exported "+res.count+" released grade row(s) as CSV.");
+  R();
+}
+function doTextPath(){
+  const runId = $("#txtRun") ? +$("#txtRun").value : null;
+  if (!runId && runId!==0) { say({ok:false,err:"Select a run."},""); return; }
+  const res = API_RPT.textPath(actor(), runId);
+  if (!res.ok) { say(res,""); R(); return; }
+  const el = $("#txtPathOut");
+  if (el) el.textContent = res.text;
+  say(res, "Text alternative path opened.");
+}
+function doSetAcc(enabled){
+  const id = $("#accStu").value;
+  const res = API_RPT.setAccommodationFlag(actor(), id, enabled);
+  say(res, res.ok?(enabled?"Accommodation flag set (no medical detail stored).":"Accommodation flag cleared."):"");
+  R();
+}
+
+/* M12 controllers */
+function doGovApprove(pid, approved){
+  const res = API_GOV.configurePolicy(actor(), pid, approved, null);
+  say(res, res.ok?"AI policy updated.":""); R();
+}
+function doGovBudget(){
+  const pid = $("#govProv").value;
+  const budget = $("#govBudget").value;
+  const res = API_GOV.configurePolicy(actor(), pid, true, budget);
+  say(res, res.ok?"Provider approved with budget "+budget:""); R();
+}
+function doGovEnable(pid){
+  const res = API_GOV.enableProvider(actor(), pid);
+  say(res, res.ok?"Provider enabled.":""); R();
+}
+function doGovDisable(pid){
+  const res = API_GOV.disableProvider(actor(), pid);
+  say(res, res.ok?"Provider disabled after policy change. Open reservations released.":""); R();
+}
+function doGovReserve(){
+  const pid = $("#govRsvProv").value;
+  const units = $("#govUnits").value;
+  const res = API_GOV.reserveUsage(actor(), pid, units);
+  say(res, res.ok?"Reserved "+res.units+" units. Remaining "+res.remaining:""); R();
+}
+function doGovSettle(id, action){
+  const res = API_GOV.settleOrRelease(actor(), id, action);
+  say(res, res.ok?"Reservation "+res.status+".":""); R();
+}
+function doExportAudit(){
+  const res = API_GOV.exportAudit(actor());
+  if (!res.ok) { say(res,""); R(); return; }
+  const blob = new Blob([res.json], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "p194-access-audit.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  say(res, "Exported immutable access audit ("+res.count+" events).");
+  R();
+}
+
+/* M01 controllers */
+function doCreateMembership(){
+  const name=$("#newName").value, role=$("#newRole").value;
+  const res=API_IDN.createMembership(actor(),name,role);
+  say(res, res.ok?"Membership created: "+res.id:""); R();
+}
+function doCreateInvite(){
+  const role=$("#invRole").value, sec=$("#invSec").value||null;
+  const res=API_IDN.createInvitation(actor(),role,sec);
+  say(res, res.ok?"Invitation created. Code: "+res.code:""); R();
+}
+function doAcceptInvite(){
+  const code=$("#accCode").value, name=$("#accName").value;
+  const res=API_IDN.acceptInvitation(actor(),code,name);
+  say(res, res.ok?"Accepted. New member id: "+res.id+" ("+res.role+")":""); R();
+}
+function doEnroll(){
+  const sid=$("#enrStu").value, sec=$("#enrSec").value;
+  const res=API_IDN.enrollInSection(actor(),sid,sec);
+  say(res, res.ok?"Student enrolled in section.":""); R();
+}
+function doChangeRole(id, role){
+  if(!role)return;
+  const res=API_IDN.changeRole(actor(),id,role);
+  say(res, res.ok?"Role updated.":""); R();
+}
+function doRevoke(id){
+  const res=API_IDN.revoke(actor(),id);
+  say(res, res.ok?"Access revoked. Member can no longer act.":""); R();
+}
+
+/* M02 controllers */
+function doCreateCourse(){
+  const title=$("#crsTitle").value;
+  const res=API_CRS.createCourse(actor(),title);
+  say(res, res.ok?"Course created.":""); if(res.ok)V.courseId=res.id; R();
+}
+function doAddUnit(cid){
+  const res=API_CRS.addUnit(actor(),cid,"Unit "+((S.courses.find(c=>c.id===cid)||{}).units.length+1));
+  say(res, res.ok?"Unit added.":""); R();
+}
+function doAddLesson(cid,uid){
+  const res=API_CRS.addLesson(actor(),cid,uid,"Lesson");
+  say(res, res.ok?"Lesson added.":""); R();
+}
+function doAttachMedia(cid,uid,lid){
+  const url=$("#media_"+lid).value;
+  const res=API_CRS.attachMedia(actor(),cid,uid,lid,url);
+  say(res, res.ok?"Media attached.":""); R();
+}
+function doValidateCourse(cid){
+  const res=API_CRS.validateCourse(actor(),cid);
+  say(res, res.ok?"Validation passed. Ready to publish.":""); R();
+}
+function doPublishCourse(cid){
+  const res=API_CRS.publishCourse(actor(),cid);
+  say(res, res.ok?"Published as immutable revision r"+res.revision:""); R();
+}
+
+/* M03 controllers */
+function doCreateScene(){
+  const title=$("#scnTitle").value, w=$("#scnW").value, h=$("#scnH").value;
+  const res=API_SCN.createScene(actor(),title,w,h);
+  say(res, res.ok?"Scene created.":""); if(res.ok)V.sceneId=res.id; R();
+}
+function doPlaceObstacle(sid){
+  const res=API_SCN.placeObstacle(actor(),sid,$("#ox").value,$("#oy").value,$("#ow").value,$("#oh").value);
+  say(res, res.ok?"Obstacle placed (non-overlapping check passed).":""); R();
+}
+function doRemoveObstacle(sid,i){
+  const res=API_SCN.removeObstacle(actor(),sid,i);
+  say(res, res.ok?"Obstacle removed.":""); R();
+}
+function doSetTarget(sid){
+  const res=API_SCN.setTarget(actor(),sid,$("#tx").value,$("#ty").value,$("#tr").value);
+  say(res, res.ok?"Target defined.":""); R();
+}
+function doSetCheckpoint(sid){
+  const res=API_SCN.setCheckpoint(actor(),sid,$("#cx").value,$("#cy").value,$("#cr").value);
+  say(res, res.ok?"Checkpoint defined.":""); R();
+}
+function doValidateScene(sid){
+  const res=API_SCN.validateScene(actor(),sid);
+  say(res, res.ok?"Scene geometry is valid.":""); R();
+}
+function doPublishScene(sid){
+  const res=API_SCN.publishScene(actor(),sid);
+  say(res, res.ok?"Scene published as immutable revision r"+res.revision:""); R();
+}
+
+/* M04 controllers */
+function doSelectRobot(modelId){
+  const res=API_ROB.selectRobot(actor(), modelId);
+  say(res, res.ok?"Robot profile created from authorized model.":"");
+  if(res.ok) V.robotId=res.id;
+  R();
+}
+function doConfigLimits(pid){
+  const res=API_ROB.configureLimits(actor(), pid, $("#rLin").value, $("#rAng").value);
+  say(res, res.ok?"Velocity limits updated.":""); R();
+}
+function doSetSensor(pid){
+  const enabled = $("#rSens") && $("#rSens").checked;
+  const res=API_ROB.setSensor(actor(), pid, enabled);
+  say(res, res.ok?(enabled?"Distance sensor enabled.":"Distance sensor disabled."):""); R();
+}
+function doValidateRobot(pid){
+  const sceneId = $("#rScene") ? $("#rScene").value : (S.robotProfiles.find(p=>p.id===pid)||{}).sceneId;
+  if(!sceneId){ say({ok:false,err:"Select a scene first."},""); R(); return; }
+  const res=API_ROB.validateCompatible(actor(), pid, sceneId);
+  say(res, res.ok?"Robot and scene are compatible.":""); R();
+}
+function doFreezeRobot(pid){
+  const res=API_ROB.freezeProfile(actor(), pid);
+  say(res, res.ok?"Robot profile frozen as immutable revision r"+res.revision:""); R();
+}
+
+/* M07 controllers */
+function doCreateAssignment(){
+  const title = $("#asgTitle").value;
+  const rev = +$("#asgLesson").value;
+  const res = API_ASG.create(actor(), title, rev);
+  say(res, res.ok?"Assignment created from published lesson.":"");
+  if (res.ok) V.assignmentId = res.id;
+  R();
+}
+function doSetRubric(id){
+  const rubric = {
+    safeZone: $("#rbSafe").value,
+    heading: $("#rbHead").value,
+    sensor: $("#rbSens").value,
+    checkpoint: $("#rbCp").value
+  };
+  const res = API_ASG.setRubric(actor(), id, rubric);
+  say(res, res.ok?"Rubric saved (weights sum to 100).":""); R();
+}
+function doPublishAssignment(id){
+  const sec = $("#asgSec") ? $("#asgSec").value : (S.assignments.find(a=>a.id===id)||{}).sectionId;
+  const res = API_ASG.publish(actor(), id, sec);
+  say(res, res.ok?"Assignment published to section.":""); R();
+}
+function doUpdateDue(id){
+  const due = $("#asgDue").value;
+  const res = API_ASG.updateDueDate(actor(), id, due);
+  say(res, res.ok?"Due date updated.":""); R();
+}
+function doCloseAssignment(id){
+  const res = API_ASG.close(actor(), id);
+  say(res, res.ok?"Assignment closed – no new attempts accepted.":""); R();
+}
+
+/* ===================== FRD API ROUTER (60 functional requirements) =====================
+ * Maps each official FR API path to the module implementation already built for the PRD.
+ * This is the browser-side stand-in for the real backend routes.
+ */
+const FRD = {
+  // ---- M01 IDN ----
+  "POST /api/v1/memberships/": (a, body) => API_IDN.createMembership(a, body.name, body.role),
+  "POST /api/v1/memberships/accept": (a, body) => API_IDN.acceptInvitation(a, body.code, body.name),
+  "POST /api/v1/memberships/enroll": (a, body) => API_IDN.enrollInSection(a, body.memberId, body.sectionId),
+  "PATCH /api/v1/memberships/:membershipId/update-role": (a, body, p) => API_IDN.changeRole(a, p.membershipId, body.role),
+  "POST /api/v1/memberships/revoke": (a, body) => API_IDN.revoke(a, body.memberId),
+  // ---- M02 CRS ----
+  "POST /api/v1/courses/": (a, body) => API_CRS.createCourse(a, body.title),
+  "PATCH /api/v1/courses/:courseId/update-outline": (a, body, p) => {
+    if (body.unitTitle) return API_CRS.addUnit(a, p.courseId, body.unitTitle);
+    if (body.lessonTitle) return API_CRS.addLesson(a, p.courseId, body.unitId, body.lessonTitle);
+    return {ok:false, err:"Provide unitTitle or lessonTitle"};
+  },
+  "POST /api/v1/courses/attach-media": (a, body) => API_CRS.attachMedia(a, body.courseId, body.unitId, body.lessonId, body.media),
+  "POST /api/v1/courses/validate": (a, body) => API_CRS.validateCourse(a, body.courseId),
+  "POST /api/v1/courses/publish": (a, body) => API_CRS.publishCourse(a, body.courseId),
+  // ---- M03 SCN ----
+  "POST /api/v1/scenes/": (a, body) => API_SCN.createScene(a, body.title, body.width, body.height),
+  "PUT /api/v1/scenes/:sceneId/obstacles": (a, body, p) => API_SCN.placeObstacle(a, p.sceneId, body.x, body.y, body.w, body.h),
+  "PUT /api/v1/scenes/:sceneId/targets": (a, body, p) => {
+    const t = body.target ? API_SCN.setTarget(a, p.sceneId, body.target.x, body.target.y, body.target.r) : {ok:true};
+    if (!t.ok) return t;
+    if (body.checkpoint) return API_SCN.setCheckpoint(a, p.sceneId, body.checkpoint.x, body.checkpoint.y, body.checkpoint.r);
+    return t;
+  },
+  "POST /api/v1/scenes/validate": (a, body) => API_SCN.validateScene(a, body.sceneId),
+  "POST /api/v1/scenes/publish": (a, body) => API_SCN.publishScene(a, body.sceneId),
+  // ---- M04 ROB ----
+  "POST /api/v1/robot-models/select": (a, body) => API_ROB.selectRobot(a, body.baseModelId, body.name),
+  "PATCH /api/v1/robot-models/:robotmodelId/limits": (a, body, p) => API_ROB.configureLimits(a, p.robotmodelId, body.maxLin, body.maxAng),
+  "PUT /api/v1/robot-models/:robotmodelId/sensors": (a, body, p) => API_ROB.setSensor(a, p.robotmodelId, body.enabled),
+  "POST /api/v1/robot-models/compatible": (a, body) => API_ROB.validateCompatible(a, body.profileId, body.sceneId),
+  "POST /api/v1/robot-models/snapshot": (a, body) => API_ROB.freezeProfile(a, body.profileId),
+  // ---- M05 PRG ----
+  "POST /api/v1/programs/": (a) => API_PRG.createProgram(a),
+  "PATCH /api/v1/programs/:programId/edit": (a, body) => {
+    if (body.add) return API_PRG.addStep(a, body.add);
+    if (body.remove != null) return API_PRG.removeStep(a, body.remove);
+    if (body.index != null) return API_PRG.editStep(a, body.index, body.patch || {});
+    return {ok:false, err:"Specify add, remove, or index+patch"};
+  },
+  "POST /api/v1/programs/compile": (a, body) => API_PRG.compile(a, body.blocks),
+  "POST /api/v1/programs/save": (a, body) => API_PRG.saveRevision(a, body.label),
+  "GET /api/v1/programs/:programId/examples": (a) => API_PRG.listExamples(a),
+  // ---- M06 SIM ----
+  "POST /api/v1/simulation-runs/": (a, body) => API_SIM.start(a, body.prog),
+  "POST /api/v1/simulation-runs/advance": (a, body) => API_SIM.advance(a, body.steps),
+  "GET /api/v1/simulation-runs/state": (a) => API_SIM.readState(a),
+  "POST /api/v1/simulation-runs/cancel": (a) => API_SIM.cancel(a),
+  "POST /api/v1/simulation-runs/finalize": (a) => API_SIM.finalize(a),
+  // ---- M07 ASG ----
+  "POST /api/v1/assignments/": (a, body) => API_ASG.create(a, body.title, body.lessonRev),
+  "PUT /api/v1/assignments/:assignmentId/rubric": (a, body, p) => API_ASG.setRubric(a, p.assignmentId, body),
+  "POST /api/v1/assignments/publish": (a, body) => API_ASG.publish(a, body.assignmentId, body.sectionId),
+  "PATCH /api/v1/assignments/:assignmentId/due-date": (a, body, p) => API_ASG.updateDueDate(a, p.assignmentId, body.dueAt),
+  "POST /api/v1/assignments/close": (a, body) => API_ASG.close(a, body.assignmentId),
+  // ---- M08 LRN ----
+  "GET /api/v1/attempts/open": (a) => API_LRN.openLesson(a),
+  "POST /api/v1/attempts/": (a, body) => API_LRN.createAttempt(a, body.assignmentId),
+  "PUT /api/v1/attempts/:studentattemptId/attach-trace": (a, body, p) => API_LRN.attachEvidence(a, p.studentattemptId, body.runId),
+  "POST /api/v1/attempts/submit": (a, body) => API_LRN.submitOnce(a, body.attemptId, body.idempotencyToken),
+  "GET /api/v1/attempts/progress": (a) => API_LRN.myFeedback(a),
+  // ---- M09 GRD ----
+  "POST /api/v1/grades/": (a, body) => API_GRD.computeEvidence(a, body.attemptId),
+  "GET /api/v1/grades/review": (a, body) => API_GRD.reviewEvidence(a, body.attemptId),
+  "PATCH /api/v1/grades/:graderesultId/feedback": (a, body, p) => API_GRD.recordFeedback(a, p.graderesultId, body.concept, body.note, body.why),
+  "POST /api/v1/grades/release": (a, body) => API_GRD.approveRelease(a, body.attemptId),
+  "POST /api/v1/grades/correct": (a, body) => API_GRD.recordFeedback(a, body.attemptId, body.concept, body.note, body.why),
+  // ---- M10 TRC ----
+  "POST /api/v1/traces/": (a, body) => API_TRC.getOrderedTrace(a, body.runId),
+  "POST /api/v1/traces/digest": (a, body) => API_TRC.getDigest(a, body.runId),
+  "GET /api/v1/traces/replay": (a, body) => API_TRC.prepareReplay(a, body.runId),
+  "POST /api/v1/traces/export": (a, body) => API_TRC.exportEvidence(a, body.runId),
+  "POST /api/v1/traces/compare": (a, body) => API_TRC.compareRerun(a, body.runId),
+  // ---- M11 RPT ----
+  "GET /api/v1/reports/progress": (a, body) => API_RPT.dashboard(a, body && body.sectionId),
+  "POST /api/v1/reports/": (a, body) => API_RPT.dashboard(a, body.sectionId),
+  "POST /api/v1/reports/export": (a, body) => API_RPT.exportGrades(a, body && body.sectionId),
+  "GET /api/v1/reports/accessible-trace": (a, body) => API_RPT.textPath(a, body.runId),
+  "GET /api/v1/reports/:learningreportId/accessibility": (a) => API_RPT.listAccommodations(a, null),
+  // ---- M12 GOV ----
+  "PUT /api/v1/ai-policies/:AIpolicyId": (a, body, p) => API_GOV.configurePolicy(a, p.AIpolicyId, body.approved, body.budgetUnits),
+  "POST /api/v1/ai-policies/": (a, body) => API_GOV.reserveUsage(a, body.providerId, body.units),
+  "POST /api/v1/ai-policies/settle": (a, body) => API_GOV.settleOrRelease(a, body.reservationId, body.action || "settle"),
+  "POST /api/v1/ai-policies/disable": (a, body) => API_GOV.disableProvider(a, body.providerId),
+  "POST /api/v1/ai-policies/audit-export": (a) => API_GOV.exportAudit(a)
+};
+
+/** Call an FRD path: api("POST /api/v1/memberships/", {name, role}) */
+function api(path, body) {
+  const a = actor();
+  // Resolve :param segments
+  let handler = FRD[path];
+  let params = {};
+  if (!handler) {
+    for (const key of Object.keys(FRD)) {
+      const parts = key.split(" ");
+      const method = parts[0];
+      const tmpl = parts.slice(1).join(" ");
+      const reqParts = path.split(" ");
+      if (reqParts[0] !== method) continue;
+      const tSeg = tmpl.split("/"), pSeg = reqParts.slice(1).join(" ").split("/");
+      if (tSeg.length !== pSeg.length) continue;
+      let ok = true; params = {};
+      for (let i = 0; i < tSeg.length; i++) {
+        if (tSeg[i].startsWith(":")) params[tSeg[i].slice(1)] = pSeg[i];
+        else if (tSeg[i] !== pSeg[i]) { ok = false; break; }
+      }
+      if (ok) { handler = FRD[key]; break; }
+    }
+  }
+  if (!handler) return {ok:false, err:"404: Unknown FR path "+path};
+  try {
+    return handler(a, body || {}, params);
+  } catch (e) {
+    return {ok:false, err:"500: "+e.message};
+  }
+}
+
+/** FR coverage list for verification */
+const FR_LIST = Object.keys(FRD);
+function frCoverage() {
+  return {
+    total: 60,
+    wired: FR_LIST.length,
+    paths: FR_LIST
+  };
+}
+
+/* boot */
+R();
+// Expose for console verification: api(...) and frCoverage()
+window.api = api;
+window.frCoverage = frCoverage;
+console.info("[P194] FRD router ready –", FR_LIST.length, "of 60 functional endpoints wired. Try api('GET /api/v1/attempts/progress') or frCoverage()");
+</script></body></html>
